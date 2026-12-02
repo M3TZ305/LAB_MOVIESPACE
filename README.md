@@ -1,126 +1,79 @@
-# LAB_MOVIEWSPACE
+# MovieSpace — Beyond the screen
 
-# Build a Movie Website named "MovieSpace"
+A complete local Django MVT lab with exactly three first-party apps: **core**, **movies**, **actors**. All request handlers are function-based views. No authentication, accounts, external API keys or build step.
 
-Build a movie website inspired by IMDb. Visitors can discover movies, explore their casts, write reviews, and manage the movies and actors on the site. Build the whole site without accounts, login, or authentication.
+Cinema Canvas: warm ivory, Manrope + editorial serif typography, asymmetrical still-image hero, real posters, monochrome actor portraits, responsive layouts and accessible forms. Original lab brief is preserved in `LAB_BRIEF.md`.
 
-Use Django’s **Model–View–Template (MVT)** pattern and **function-based views**.
+## Run on Windows
 
-## Build a welcoming home page
+```powershell
+cd 'C:\Users\moata\OneDrive\Desktop\tuwaiq works\labs\LAB_MOVIESPACE'
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
 
-- **Recent or top movies.** Show recently released movies or movies with the highest average review scores. Link each movie to its detail page.
-- **Top actors.** You can rank actors by how many movies they appear in on your site. Link each actor to their detail page.
-- **Latest reviews.** Show the newest reviews first. Include the review text, score, and a link to the movie.
+Open http://127.0.0.1:8000/ . The existing `.venv`, migrated SQLite database and seed media are prepared locally.
 
-Use clear section headings, consistent spacing, and cards for movies and actors. Show the featured image on each movie card and the avatar on each actor card.
+## Fresh setup
 
-## Let visitors browse, search, and filter
+Requires Python 3.10+ compatible with the pinned Django release (the verified local environment uses Python 3.14).
 
-On the **All Movies** page, let visitors search by title and filter by **category** and **age rating**. Use a dropdown for each filter with an option to show all values. Visitors should be able to use the filters on their own or together with a title search. For example, searching for `night` with **Horror** and **16+** selected should show only horror movies rated 16+ with `night` in the title.
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_moviespace
+.\.venv\Scripts\python.exe manage.py runserver
+```
 
-Keep the search text and selected filters visible after applying them. Add a **Reset** button that clears the search and filters so visitors can see all movies again.
+`seed_moviespace` reads the bundled `movies/seed_data.json`, copies bundled static assets to deterministic `media/seed/` paths using Django storage, and creates seven films, sixteen actors, seven gallery frames and fourteen sample reviews on an empty database. Re-running does not duplicate records/files, reset existing edits, delete unrelated data or require a network connection. Exact seven count describes a fresh seeded database; visitor-created records remain. Deleted seed gallery records are restored when seeding again. Sample reviews are fictional demonstration content, not quotations or real audience submissions.
 
-On the **All Actors** page, let visitors search by name. Movie and actor searches should match part of a title or name and work regardless of capitalization. Show a friendly message when there are no matches.
+## Pages and ownership
 
-On the **Movie Details** page, show the title, description, release year, category, age rating, cast, and reviews. Each actor’s name should link to their **Actor Details** page. On that page, show the actor’s name, a short bio, and links to the movies they appear in.
+| Page | Named URL | Route |
+|---|---|---|
+| Home | core:home | / |
+| All Movies | movies:list | /movies/ |
+| Movie Details + review POST | movies:detail | /movies/<pk>/ |
+| Add Movie | movies:add | /movies/add/ |
+| Edit Movie + gallery upload | movies:edit | /movies/<pk>/edit/ |
+| Delete Movie confirmation | movies:delete | /movies/<pk>/delete/ |
+| All Actors | actors:list | /actors/ |
+| Actor Details | actors:detail | /actors/<pk>/ |
+| Add Actor | actors:add | /actors/add/ |
+| Edit Actor | actors:edit | /actors/<pk>/edit/ |
+| Delete Actor confirmation | actors:delete | /actors/<pk>/delete/ |
 
-## Movie images & actor avatars
+Gallery removal is a POST-only action at `/movies/<pk>/gallery/<image_pk>/delete/`, scoped to its parent movie. It is not an additional page.
 
-- Give each movie one **featured image**. Use it on movie cards and as the main image on the movie’s detail page.
-- Give each movie a **gallery** that can hold multiple images. Show the gallery below the movie information on its detail page.
-- Give each actor one **avatar**. Show it on the actor’s detail page, on actor cards, and next to their name in a movie’s cast.
+`core` owns the home view and shared image form validation. `movies` owns Movie, Review, MovieImage, movie forms, galleries and seeding. `actors` owns Actor and actor CRUD. Project configuration lives in `moviespace/`. Shared templates, static assets and uploaded media live at project root.
 
-## Let visitors write reviews
+## Lab behavior
 
-On each movie’s detail page, add a form where visitors can write a review and give the movie a **score from 1 to 5**. After they submit it, show the review on that movie’s page.
+- Movie search uses `title__icontains`; actor search uses `name__icontains`. GET parameters `q`, `category`, `age_rating` combine with AND, remain selected after submission, and reset through a clean named list URL. Both lists have empty states.
+- Home shows recent films (descending year), actors ranked by movie count, and newest reviews. All cards link to details; cast and filmography share one ManyToMany relationship.
+- Model field types and relationships follow the brief exactly. Review scores use integer choices 1–5, form/model validators and a database constraint. Foreign keys cascade when a movie is deleted; deleting an actor preserves movies.
+- ModelForms validate text, choices, years and image uploads. Files are limited to 10 MB and validated by Pillow. Every write/delete is POST with CSRF. Redirect-after-POST prevents refresh duplicates. Required uploads on create; existing images persist unless replaced on edit. Gallery accepts one image per submission: upload twice for two frames, then remove an individual frame.
+- Every page extends `base.html`, including forms and confirmation pages. Named URL reversing, numeric path parameters, GET query parameters, ORM annotations and related-object loading are used throughout.
+- No tracking or preference cookies. Django uses only the CSRF cookie needed for safe forms. All presentation assets are local; the app makes no external requests at runtime.
 
-The **age rating** applies to the movie and describes who it is suitable for, such as **PG** or **16+**. The **review score** belongs to a visitor’s review and shows how much they liked the movie. The **category** describes the kind of movie, such as **Horror**, **Action**, or **Comedy**.
+## Images and metadata
 
-## Manage movies & actors
+Exactly seven real films: Interstellar (2014), Inception (2010), The Dark Knight (2008), Oppenheimer (2023), Dune: Part Two (2024), The Grand Budapest Hotel (2014), and Harry Potter and the Philosopher's Stone (2001), inserted seventh. Age ratings use US theatrical classifications: PG / PG-13 / R. Additional brief examples such as 16+ are selectable without reclassifying these real films. Categories select one of a film’s genres. Michael Caine, Cillian Murphy and other cast members connect films.
 
-Let visitors **add, edit, and delete** movies and actors. Put an **Add Movie** link on the movies list and an **Add Actor** link on the actors list. Put **Edit** and **Delete** links on the relevant detail pages.
+All seed images are retrieved real images, not generated artwork. Posters/backdrops are discovered through Cinemeta/MetaHub; the hero uses direct Dune: Part Two and Interstellar production stills from documented sources; portraits come from Wikipedia/Wikimedia file pages. See `static/images/CREDITS.md` and `static/images/manifest.json` for per-image URLs, photographer credits, usage terms, dimensions and checksums. Posters and film stills remain copyrighted: private educational inclusion does not grant a public or commercial licence. Wikimedia portrait licences and attribution are recorded separately. Manrope is bundled under SIL OFL with its licence in `static/fonts/`. No image licence is invented.
 
-The movie form should let visitors select actors for the cast. Before deleting a movie or actor, show a confirmation page that names the item and lets visitors cancel.
+Optional maintenance: `tools/download_seed_images.py` restores static image files from the manifest without touching the database or uploaded media. Bundled assets make this unnecessary for normal setup.
 
-On the movie forms, let visitors upload or replace the featured image. Once a movie is saved, let visitors add and remove individual gallery images on **Edit Movie**. On the actor forms, let visitors upload or replace the avatar.
+WebP copies are optimized to at most 800×1200 for posters/portraits and 1600×1000 for gallery images; no upscaling. Seed originals used by the lab live in `static/images/`; ImageFields point to storage copies under `MEDIA_ROOT`. New uploads and replacements go directly to `media/`. Removing database records does not erase stored original files, consistent with Django’s default behavior; stale-upload cleanup is intentionally separate from the lab’s record deletion.
 
-## Required pages
+## Verification
 
-| Page | What it contains |
-| --- | --- |
-| Home | Movie cards with featured images, top actors with avatars, and latest reviews. |
-| All Movies | Movie cards, title search, category and age rating filters, and an **Add Movie** link. |
-| Movie Details | Featured image, movie information, gallery, cast links, reviews, a review form, and edit and delete links. |
-| Add Movie | A form to create a movie, select its cast, and upload a featured image. |
-| Edit Movie | A form filled with the movie’s current information and cast, a featured image upload, and controls to add or remove gallery images. |
-| Delete Movie | A page to confirm or cancel deletion. |
-| All Actors | Actor cards with avatars, name search, and an **Add Actor** link. |
-| Actor Details | Avatar, name, bio, links to their movies, and edit and delete links. |
-| Add Actor | A form to create an actor and upload an avatar. |
-| Edit Actor | A form filled with the actor’s current information and an option to replace their avatar. |
-| Delete Actor | A page to confirm or cancel deletion. |
+```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python.exe manage.py test --verbosity 2
+```
 
-## Required models and fields
+Tests isolate uploads in temporary media directories and cover all eleven pages, field types, three-app organization, FBVs, navigation/footer inheritance, search/filter/reset combinations and empty states, cast links and home ranking, review publication/latest ordering and invalid scores, image create/replace/keep/invalid handling, two gallery uploads and individual scoped removal, cancel/confirm/cascades, CSRF, safe HTTP methods, 404s and repeat seeding. `VERIFICATION.md` records the completed local checks.
 
-### `Movie`
-
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `title` | `CharField` | The movie’s title. |
-| `description` | `TextField` | A short summary of the movie. |
-| `release_year` | `PositiveSmallIntegerField` | The year the movie was released. |
-| `category` | `CharField` with choices | One category, such as Horror, Action, or Comedy. |
-| `age_rating` | `CharField` with choices | One age rating, such as PG or 16+. |
-| `cast` | `ManyToManyField` to `Actor` | The actors who appear in the movie. |
-| `featured_image` | `ImageField` | The main image shown on movie cards and the movie’s detail page. |
-
-### `Actor`
-
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `name` | `CharField` | The actor’s name. |
-| `bio` | `TextField` | A short biography. |
-| `avatar` | `ImageField` | The actor’s profile picture. |
-
-A movie can have many actors, and an actor can appear in many movies. Use the same relationship to show the cast on the movie page and the film list on the actor page.
-
-### `Review`
-
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `movie` | `ForeignKey` to `Movie` | The movie being reviewed. Use `on_delete=models.CASCADE` so deleting a movie also deletes its reviews. |
-| `text` | `TextField` | The written review. |
-| `score` | `PositiveSmallIntegerField` with choices | A whole number from 1 to 5. |
-| `created_at` | `DateTimeField` with `auto_now_add=True` | When the review was posted, so you can show the newest reviews first. |
-
-### `MovieImage`
-
-| Field | Django field type | What it stores |
-| --- | --- | --- |
-| `movie` | `ForeignKey` to `Movie` | The movie the image belongs to. Use `on_delete=models.CASCADE` so deleting the movie also deletes its gallery records. |
-| `image` | `ImageField` | One image in the movie’s gallery. |
-
-Django creates an `id` field for each model automatically. Set a maximum length for each `CharField`.
-
-
-## Organize your Django project
-
-- Use **models** to store data, **function-based views** to handle requests, and **templates** to display pages.
-- Use separate apps where it makes sense. For example, a `movies` app can handle movies, galleries, and reviews, and an `actors` app can handle actors.
-- Use Django forms to validate input and display clear messages when a field needs fixing. Use `GET` for search and filters, and `POST` with a CSRF token for forms that save or delete data.
-- Use Pillow with Django’s `ImageField`. For image uploads, set the form’s `enctype` to `multipart/form-data` and pass `request.FILES` to the Django form. Set `MEDIA_ROOT` and `MEDIA_URL`, then add a URL pattern to serve uploaded files during local development.
-
-## Shared navigation and footer
-
-Create a **`base.html`** template with a **navigation bar at the top** and a **footer at the bottom**. Put **Home**, **Movies**, and **Actors** links in the navigation bar. The footer can show the site name and a short credit line.
-
-Use **template inheritance** so every page, including forms and delete confirmation pages, shares the same navigation, footer, and styling. Define a content block in `base.html` and fill it in each page template.
-
-## Before you finish
-
-1. Add a few movies with featured images and actors with avatars. Give the movies different categories and age ratings, and make sure one actor appears in at least two movies.
-2. On **All Movies**, try a partial title search, combine it with both filters, and reset the results. On **All Actors**, try searching for part of an actor’s name.
-3. Open a movie, follow a cast link, and open another movie from that actor’s page.
-4. Post a review and check that it appears on the right movie page and under **Latest reviews** on the home page.
-5. Upload two gallery images on **Edit Movie**. Check that both appear on **Movie Details**, then remove one and check the gallery again.
-6. Edit and delete a sample movie and actor. Check that the navigation and footer are visible throughout.
+Local development only: `DEBUG` defaults on and the fallback secret is for this lab. To use other settings, configure `DJANGO_DEBUG` and `DJANGO_SECRET_KEY`. No deployment, commit or push is performed.

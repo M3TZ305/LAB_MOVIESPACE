@@ -1,0 +1,304 @@
+{
+  "movies": [
+    {
+      "slug": "interstellar",
+      "title": "Interstellar",
+      "release_year": 2014,
+      "category": "Sci-Fi",
+      "age_rating": "PG-13",
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway",
+        "Michael Caine"
+      ],
+      "description": "A former pilot joins a mission through a wormhole to find a habitable world as Earth faces ecological collapse.",
+      "poster": "movies/interstellar.webp",
+      "gallery": [
+        "galleries/interstellar.webp",
+        "galleries/interstellar-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+      "reviews": [
+        [
+          5,
+          "The quiet family moments make the vastness of space feel personal. A film I keep returning to."
+        ],
+        [
+          5,
+          "Ambitious science fiction with an unforgettable sense of scale and a deeply emotional centre."
+        ]
+      ]
+    },
+    {
+      "slug": "inception",
+      "title": "Inception",
+      "release_year": 2010,
+      "category": "Thriller",
+      "age_rating": "PG-13",
+      "cast": [
+        "Leonardo DiCaprio",
+        "Cillian Murphy",
+        "Michael Caine"
+      ],
+      "description": "A specialist who steals secrets through shared dreams takes on the challenge of planting an idea in a corporate heir’s mind.",
+      "poster": "movies/inception.webp",
+      "gallery": [
+        "galleries/inception.webp",
+        "galleries/inception-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Inception",
+      "reviews": [
+        [
+          5,
+          "The dream layers reward close attention. The final moments left our whole group debating."
+        ],
+        [
+          4,
+          "A wonderfully constructed puzzle, with action that turns architecture into a playground."
+        ]
+      ]
+    },
+    {
+      "slug": "dark-knight",
+      "title": "The Dark Knight",
+      "release_year": 2008,
+      "category": "Action",
+      "age_rating": "PG-13",
+      "cast": [
+        "Christian Bale",
+        "Heath Ledger",
+        "Cillian Murphy",
+        "Michael Caine",
+        "Gary Oldman"
+      ],
+      "description": "Batman, Harvey Dent and Jim Gordon confront the Joker as his campaign of chaos tests Gotham’s hopes and moral boundaries.",
+      "poster": "movies/dark-knight.webp",
+      "gallery": [
+        "galleries/dark-knight.webp",
+        "galleries/dark-knight-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+      "reviews": [
+        [
+          5,
+          "A gripping crime story that asks difficult questions about the people behind its symbols."
+        ],
+        [
+          5,
+          "The tension rarely lets up, and Gotham feels like a city with something real at stake."
+        ]
+      ]
+    },
+    {
+      "slug": "oppenheimer",
+      "title": "Oppenheimer",
+      "release_year": 2023,
+      "category": "Drama",
+      "age_rating": "R",
+      "cast": [
+        "Cillian Murphy",
+        "Emily Blunt",
+        "Matt Damon"
+      ],
+      "description": "Physicist J. Robert Oppenheimer leads the Los Alamos laboratory during the Manhattan Project and later faces scrutiny of his political loyalties.",
+      "poster": "movies/oppenheimer.webp",
+      "gallery": [
+        "galleries/oppenheimer.webp",
+        "galleries/oppenheimer-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
+      "reviews": [
+        [
+          4,
+          "Murphy makes the personal cost of immense responsibility feel painfully immediate."
+        ],
+        [
+          4,
+          "The shifts in time demand attention, but the performances give the historical scale a human weight."
+        ]
+      ]
+    },
+    {
+      "slug": "dune-part-two",
+      "title": "Dune: Part Two",
+      "release_year": 2024,
+      "category": "Sci-Fi",
+      "age_rating": "PG-13",
+      "cast": [
+        "Timothée Chalamet",
+        "Zendaya"
+      ],
+      "description": "Paul Atreides joins Chani and the Fremen on Arrakis while confronting the consequences of the future he foresees.",
+      "poster": "movies/dune-part-two.webp",
+      "gallery": [
+        "galleries/dune-part-two.webp",
+        "galleries/dune-part-two-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dune:_Part_Two",
+      "reviews": [
+        [
+          5,
+          "The desert feels immense and alive. The final stretch turns spectacle into something unsettling."
+        ],
+        [
+          4,
+          "Chani’s perspective gives the epic a powerful emotional anchor. A remarkable world to spend time in."
+        ]
+      ]
+    },
+    {
+      "slug": "grand-budapest",
+      "title": "The Grand Budapest Hotel",
+      "release_year": 2014,
+      "category": "Comedy",
+      "age_rating": "R",
+      "cast": [
+        "Ralph Fiennes",
+        "Saoirse Ronan"
+      ],
+      "description": "A hotel concierge and his young lobby boy become entangled in a disputed inheritance and the theft of a Renaissance painting.",
+      "poster": "movies/grand-budapest.webp",
+      "gallery": [
+        "galleries/grand-budapest.webp",
+        "galleries/grand-budapest-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel",
+      "reviews": [
+        [
+          4,
+          "Every carefully composed frame contains a small delight. Beneath the wit is a surprisingly tender story."
+        ],
+        [
+          3,
+          "Fiennes is terrific, and the film’s miniature world has a charm all its own."
+        ]
+      ]
+    },
+    {
+      "slug": "harry-potter",
+      "title": "Harry Potter and the Philosopher's Stone",
+      "release_year": 2001,
+      "category": "Fantasy",
+      "age_rating": "PG",
+      "cast": [
+        "Daniel Radcliffe",
+        "Emma Watson"
+      ],
+      "description": "An orphan discovers that he is a wizard and begins his first year at Hogwarts, where a hidden mystery brings new friends into danger.",
+      "poster": "movies/harry-potter.webp",
+      "gallery": [
+        "galleries/harry-potter.webp",
+        "galleries/harry-potter-scene.webp"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_(film)",
+      "reviews": [
+        [
+          4,
+          "Hogwarts still feels like an invitation to another world. The friendship is what makes the magic work."
+        ],
+        [
+          4,
+          "A warm, imaginative beginning with a castle full of details to discover on another visit."
+        ]
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "name": "Matthew McConaughey",
+      "bio": "American actor born in Texas. His work includes the Academy Award-winning performance in Dallas Buyers Club and the role of Cooper in Interstellar.",
+      "avatar": "actors/matthew-mcconaughey.webp",
+      "source": "https://en.wikipedia.org/wiki/Matthew_McConaughey"
+    },
+    {
+      "name": "Anne Hathaway",
+      "bio": "American actor whose films range from The Princess Diaries to Les Misérables, for which she won an Academy Award. She plays Amelia Brand in Interstellar.",
+      "avatar": "actors/anne-hathaway.webp",
+      "source": "https://en.wikipedia.org/wiki/Anne_Hathaway"
+    },
+    {
+      "name": "Michael Caine",
+      "bio": "English actor known for a career spanning more than six decades. His collaborations with Christopher Nolan include The Dark Knight, Inception and Interstellar.",
+      "avatar": "actors/michael-caine.webp",
+      "source": "https://en.wikipedia.org/wiki/Michael_Caine"
+    },
+    {
+      "name": "Leonardo DiCaprio",
+      "bio": "American actor and producer known for Titanic, The Departed and Inception. He won the Academy Award for his leading performance in The Revenant.",
+      "avatar": "actors/leonardo-dicaprio.webp",
+      "source": "https://en.wikipedia.org/wiki/Leonardo_DiCaprio"
+    },
+    {
+      "name": "Cillian Murphy",
+      "bio": "Irish actor known for Peaky Blinders and his collaborations with Christopher Nolan. His performance as J. Robert Oppenheimer won the Academy Award for Best Actor.",
+      "avatar": "actors/cillian-murphy.webp",
+      "source": "https://en.wikipedia.org/wiki/Cillian_Murphy"
+    },
+    {
+      "name": "Christian Bale",
+      "bio": "British actor known for American Psycho and Christopher Nolan’s Batman trilogy. He won an Academy Award for The Fighter.",
+      "avatar": "actors/christian-bale.webp",
+      "source": "https://en.wikipedia.org/wiki/Christian_Bale"
+    },
+    {
+      "name": "Heath Ledger",
+      "bio": "Australian actor known for Brokeback Mountain and The Dark Knight. His portrayal of the Joker earned a posthumous Academy Award.",
+      "avatar": "actors/heath-ledger.webp",
+      "source": "https://en.wikipedia.org/wiki/Heath_Ledger"
+    },
+    {
+      "name": "Gary Oldman",
+      "bio": "English actor and filmmaker whose roles include James Gordon in the Dark Knight trilogy and Sirius Black in the Harry Potter series. He won an Academy Award for Darkest Hour.",
+      "avatar": "actors/gary-oldman.webp",
+      "source": "https://en.wikipedia.org/wiki/Gary_Oldman"
+    },
+    {
+      "name": "Emily Blunt",
+      "bio": "British actor known for The Devil Wears Prada, Edge of Tomorrow and A Quiet Place. She portrays Katherine Oppenheimer in Oppenheimer.",
+      "avatar": "actors/emily-blunt.webp",
+      "source": "https://en.wikipedia.org/wiki/Emily_Blunt"
+    },
+    {
+      "name": "Matt Damon",
+      "bio": "American actor, screenwriter and producer. He co-wrote Good Will Hunting and appears in films including The Martian, Interstellar and Oppenheimer.",
+      "avatar": "actors/matt-damon.webp",
+      "source": "https://en.wikipedia.org/wiki/Matt_Damon"
+    },
+    {
+      "name": "Timothée Chalamet",
+      "bio": "American and French actor known for Call Me by Your Name, Little Women and Wonka. He portrays Paul Atreides in Denis Villeneuve’s Dune films.",
+      "avatar": "actors/timoth-e-chalamet.webp",
+      "source": "https://en.wikipedia.org/wiki/Timoth%C3%A9e_Chalamet"
+    },
+    {
+      "name": "Zendaya",
+      "bio": "American actor and singer known for Euphoria and the Spider-Man films. She portrays Chani in Dune and Dune: Part Two.",
+      "avatar": "actors/zendaya.webp",
+      "source": "https://en.wikipedia.org/wiki/Zendaya"
+    },
+    {
+      "name": "Ralph Fiennes",
+      "bio": "English actor and director known for Schindler’s List, The English Patient and The Grand Budapest Hotel. He also plays Lord Voldemort in the Harry Potter films.",
+      "avatar": "actors/ralph-fiennes.webp",
+      "source": "https://en.wikipedia.org/wiki/Ralph_Fiennes"
+    },
+    {
+      "name": "Saoirse Ronan",
+      "bio": "Irish actor known for Atonement, Brooklyn, Lady Bird and Little Women. She plays Agatha in The Grand Budapest Hotel.",
+      "avatar": "actors/saoirse-ronan.webp",
+      "source": "https://en.wikipedia.org/wiki/Saoirse_Ronan"
+    },
+    {
+      "name": "Daniel Radcliffe",
+      "bio": "English actor who played Harry Potter throughout the eight-film series. His later work includes theatre, Swiss Army Man and Weird: The Al Yankovic Story.",
+      "avatar": "actors/daniel-radcliffe.webp",
+      "source": "https://en.wikipedia.org/wiki/Daniel_Radcliffe"
+    },
+    {
+      "name": "Emma Watson",
+      "bio": "English actor known for portraying Hermione Granger in the Harry Potter films. Her later films include The Perks of Being a Wallflower and Beauty and the Beast.",
+      "avatar": "actors/emma-watson.webp",
+      "source": "https://en.wikipedia.org/wiki/Emma_Watson"
+    }
+  ]
+}

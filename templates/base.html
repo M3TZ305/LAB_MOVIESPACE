@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><link rel="icon" type="image/webp" href="{% static 'images/movies/dune-part-two.webp' %}"><title>{% block title %}MovieSpace — Beyond the screen{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}"><script src="{% static 'js/site.js' %}" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="{% url 'core:home' %}"><span class="brand-icon" aria-hidden="true">m.</span>MovieSpace</a><nav aria-label="Main navigation"><a {% if request.resolver_match.namespace == 'core' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Home</a><a {% if request.resolver_match.namespace == 'movies' %}aria-current="page"{% endif %} href="{% url 'movies:list' %}">Movies</a><a {% if request.resolver_match.namespace == 'actors' %}aria-current="page"{% endif %} href="{% url 'actors:list' %}">Actors</a></nav></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div>
+        <a class="footer-wordmark" href="{% url 'core:home' %}">MovieSpace<span aria-hidden="true">.</span></a>
+        <p class="footer-signature">Beyond the screen.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="{% url 'core:home' %}">Home</a>
+        <a href="{% url 'movies:list' %}">Movies</a>
+        <a href="{% url 'actors:list' %}">Actors</a>
+      </nav>
+    </div>
+    <div class="footer-credits">
+      <span>MovieSpace · Cinema collection</span>
+      <a href="{% static 'images/CREDITS.md' %}">Image sources &amp; credits</a>
+    </div>
+  </div>
+</footer>
+</body></html>
