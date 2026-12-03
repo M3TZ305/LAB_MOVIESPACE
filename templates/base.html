@@ -3,22 +3,37 @@
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="{% url 'core:home' %}"><span class="brand-icon" aria-hidden="true">m.</span>MovieSpace</a><nav aria-label="Main navigation"><a {% if request.resolver_match.namespace == 'core' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Home</a><a {% if request.resolver_match.namespace == 'movies' %}aria-current="page"{% endif %} href="{% url 'movies:list' %}">Movies</a><a {% if request.resolver_match.namespace == 'actors' %}aria-current="page"{% endif %} href="{% url 'actors:list' %}">Actors</a></nav></header>
 <main id="main">{% block content %}{% endblock %}</main>
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-main">
-      <div>
-        <a class="footer-wordmark" href="{% url 'core:home' %}">MovieSpace<span aria-hidden="true">.</span></a>
-        <p class="footer-signature">Beyond the screen.</p>
-      </div>
-      <nav class="footer-nav" aria-label="Footer navigation">
+  <div class="cinema-footer">
+    <div class="footer-branding">
+      <a class="brand" href="{% url 'core:home' %}" aria-label="MovieSpace home"><span class="brand-icon" aria-hidden="true">m.</span>MovieSpace</a>
+      <p class="footer-tagline">Beyond the screen</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg><h2>Explore</h2>
         <a href="{% url 'core:home' %}">Home</a>
-        <a href="{% url 'movies:list' %}">Movies</a>
-        <a href="{% url 'actors:list' %}">Actors</a>
-      </nav>
-    </div>
-    <div class="footer-credits">
-      <span>MovieSpace · Cinema collection</span>
-      <a href="{% static 'images/CREDITS.md' %}">Image sources &amp; credits</a>
-    </div>
+      </div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M10 11l5 3-5 3z"/></svg><h2>Movies</h2>
+        <a href="{% url 'movies:list' %}">All Movies</a>
+        <a href="{% url 'movies:add' %}">Add Movie</a>
+      </div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a8 6 0 0 1 16 0v2zM16 4a4 4 0 0 1 0 8m2 2q5 1 5 6"/></svg><h2>Actors</h2>
+        <a href="{% url 'actors:list' %}">All Actors</a>
+        <a href="{% url 'actors:add' %}">Add Actor</a>
+      </div>
+    </nav>
+    <blockquote class="footer-quote">“Cinema is a journey<br> into the human soul.”</blockquote>
+    <svg class="footer-strip" aria-hidden="true" viewBox="0 0 500 165">
+      <defs><clipPath id="footer-frames"><path d="M0 173 Q145 112 500 9 V88 Q165 175 0 238Z"/></clipPath></defs>
+      <path fill="currentColor" d="M0 163 Q145 102 500 0 V98 Q165 185 0 248Z"/>
+      <g clip-path="url(#footer-frames)">
+        <image x="0" y="110" width="122" height="135" preserveAspectRatio="xMidYMid slice" href="{% static 'images/galleries/grand-budapest-scene.webp' %}"/>
+        <image x="125" y="76" width="122" height="135" preserveAspectRatio="xMidYMid slice" href="{% static 'images/galleries/interstellar-scene.webp' %}"/>
+        <image x="250" y="42" width="122" height="135" preserveAspectRatio="xMidYMid slice" href="{% static 'images/galleries/dune-part-two-scene.webp' %}"/>
+        <image x="375" y="8" width="122" height="135" preserveAspectRatio="xMidYMid slice" href="{% static 'images/galleries/inception-scene.webp' %}"/>
+      </g>
+      <path d="M0 168 Q145 107 500 4 M0 243 Q165 180 500 93" fill="none" stroke="var(--paper)" stroke-width="4" stroke-dasharray="6 7"/>
+    </svg>
   </div>
+  <div class="footer-credits"><small>© {% now "Y" %} MovieSpace. All rights reserved.</small></div>
 </footer>
 </body></html>

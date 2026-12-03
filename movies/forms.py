@@ -2,6 +2,14 @@ from django import forms
 from core.forms import ImageValidationMixin
 from .models import Movie, Review, MovieImage
 class MovieForm(ImageValidationMixin, forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not self.instance.pk:
+            self.fields["title"].widget.attrs["placeholder"] = "Movie title"
+            self.fields["description"].widget.attrs["placeholder"] = "Write a short synopsis..."
+            self.fields["release_year"].widget.attrs["placeholder"] = "YYYY"
+            self.fields["featured_image"].help_text = "Upload a poster or photograph (up to 10 MB)."
+
     class Meta:
         model = Movie
         fields = ['title', 'description', 'release_year', 'category', 'age_rating', 'cast', 'featured_image']
