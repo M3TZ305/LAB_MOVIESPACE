@@ -13,4 +13,4 @@ class ActorForm(ImageValidationMixin, forms.ModelForm):
         model = Actor
         fields = ['name', 'bio', 'avatar']
         widgets = {'bio': forms.Textarea(attrs={'rows': 6})}
-        help_texts = {'avatar': 'Upload a real portrait (up to 10 MB). Leave unchanged to keep the current portrait.'}
+        help_texts = {'avatar': 'Choose a new portrait (up to 10 MB), or keep the current one.'}

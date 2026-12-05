@@ -67,10 +67,10 @@ class AcceptanceTests(TestCase):
         self.assertContains(response,'value="Horror" selected')
         self.assertContains(response,'value="16+" selected')
         self.assertContains(response,f'href="{reverse("movies:list")}">Reset')
-        self.assertContains(self.client.get(reverse('movies:list'),{'q':'missing'}),'No films in this frame.')
+        self.assertContains(self.client.get(reverse('movies:list'),{'q':'missing'}),'No movies match your filters.')
         response=self.client.get(reverse('actors:list'),{'q':'sHaReD'})
         self.assertEqual(list(response.context['actors']),[self.actor])
-        self.assertContains(self.client.get(reverse('actors:list'),{'q':'missing'}),'No faces found.')
+        self.assertContains(self.client.get(reverse('actors:list'),{'q':'missing'}),'No actors match your search.')
     def test_cast_navigation_and_home_rankings(self):
         self.assertContains(self.client.get(self.movie.get_absolute_url()),self.actor.get_absolute_url())
         response=self.client.get(self.actor.get_absolute_url())
@@ -83,7 +83,7 @@ class AcceptanceTests(TestCase):
     def test_review_publication_order_and_integer_validation(self):
         old=Review.objects.create(movie=self.movie,text='Old review',score=2)
         response=self.client.post(self.movie.get_absolute_url(),{'text':'Fresh perspective','score':5})
-        self.assertRedirects(response,self.movie.get_absolute_url()+'#reviews')
+        self.assertRedirects(response,self.movie.get_absolute_url()+f'#review-{self.movie.reviews.first().pk}')
         self.assertEqual(self.movie.reviews.first().text,'Fresh perspective')
         self.assertFalse(self.other.reviews.exists())
         self.assertContains(self.client.get(self.movie.get_absolute_url()),'Fresh perspective')
@@ -141,11 +141,12 @@ class AcceptanceTests(TestCase):
         url=reverse('movies:gallery_delete',args=[self.movie.pk,first.pk])
         self.assertEqual(self.client.get(url).status_code,405)
         self.client.post(url)
-        self.assertEqual(self.movie.images.count(),2)
-        for name in ['third.png','fourth.png','fifth.png']:
+        self.assertEqual(self.movie.images.count(),1)
+        self.assertNotContains(self.client.get(self.movie.get_absolute_url()),first.image.url)
+        for name in ['third.png','fourth.png','fifth.png','sixth.png']:
             self.client.post(edit,{'action':'gallery_add','image':upload(name)})
         self.assertEqual(self.movie.images.count(),4)
-        self.client.post(url)
+        self.client.post(reverse('movies:gallery_delete',args=[self.movie.pk,self.movie.images.first().pk]))
         self.assertEqual(self.movie.images.count(),3)
         self.assertNotContains(self.client.get(self.movie.get_absolute_url()),first.image.url)
         response=self.client.post(edit,{'action':'gallery_add','image':SimpleUploadedFile('bad.png',b'bad')})

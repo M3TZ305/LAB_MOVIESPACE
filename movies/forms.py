@@ -14,7 +14,7 @@ class MovieForm(ImageValidationMixin, forms.ModelForm):
         model = Movie
         fields = ['title', 'description', 'release_year', 'category', 'age_rating', 'cast', 'featured_image']
         widgets = {'description': forms.Textarea(attrs={'rows': 5}), 'cast': forms.CheckboxSelectMultiple()}
-        help_texts = {'cast': 'Select everyone who appears in this film.', 'featured_image': 'Upload a real poster or photograph (up to 10 MB). Leave unchanged to keep the current image.'}
+        help_texts = {'cast': 'Select the actors who appear in this movie.', 'featured_image': 'Choose a new poster or photograph (up to 10 MB), or keep the current image.'}
 class ReviewForm(forms.ModelForm):
     score = forms.TypedChoiceField(choices=[(n, str(n)) for n in range(1, 6)], coerce=int, widget=forms.RadioSelect, label="Your score · out of 5")
     class Meta:

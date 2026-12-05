@@ -25,7 +25,7 @@ def movie_detail(request, pk):
         review = form.save(commit=False)
         review.movie = movie
         review.save()
-        return redirect(reverse('movies:detail', args=[pk]) + '#reviews')
+        return redirect(reverse('movies:detail', args=[pk]) + f'#review-{review.pk}')
     return render(request, 'movies/detail.html', {'movie': movie, 'form': form})
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def movie_create(request):
@@ -56,8 +56,6 @@ def movie_edit(request, pk):
 @require_POST
 def gallery_delete(request, pk, image_pk):
     image = get_object_or_404(MovieImage, pk=image_pk, movie_id=pk)
-    if MovieImage.objects.filter(movie_id=pk).count() <= 2:
-        return redirect(reverse('movies:edit', args=[pk]) + '#gallery')
     image.delete()
     return redirect(reverse('movies:edit', args=[pk]) + '#gallery')
 @require_http_methods(['GET', 'HEAD', 'POST'])
