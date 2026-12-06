@@ -1,6 +1,8 @@
 from django import forms
 from core.forms import ImageValidationMixin
 from .models import Actor
+
+
 class ActorForm(ImageValidationMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

@@ -1,6 +1,8 @@
 from django import forms
 from core.forms import ImageValidationMixin
 from .models import Movie, Review, MovieImage
+
+
 class MovieForm(ImageValidationMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -15,13 +17,18 @@ class MovieForm(ImageValidationMixin, forms.ModelForm):
         fields = ['title', 'description', 'release_year', 'category', 'age_rating', 'cast', 'featured_image']
         widgets = {'description': forms.Textarea(attrs={'rows': 5}), 'cast': forms.CheckboxSelectMultiple()}
         help_texts = {'cast': 'Select the actors who appear in this movie.', 'featured_image': 'Choose a new poster or photograph (up to 10 MB), or keep the current image.'}
+
+
 class ReviewForm(forms.ModelForm):
     score = forms.TypedChoiceField(choices=[(n, str(n)) for n in range(1, 6)], coerce=int, widget=forms.RadioSelect, label="Your score · out of 5")
+
     class Meta:
         model = Review
         fields = ['score', 'text']
         widgets = {'text': forms.Textarea(attrs={'rows': 4, 'placeholder': 'What stayed with you after the credits?'}), 'score': forms.RadioSelect()}
         labels = {'text': 'Your perspective', 'score': 'Your score · out of 5'}
+
+
 class GalleryForm(ImageValidationMixin, forms.ModelForm):
     class Meta:
         model = MovieImage

@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 from django.conf import settings
 from django.core.files import File
 from django.core.management.base import BaseCommand, CommandError
@@ -7,8 +6,10 @@ from django.db import transaction
 from actors.models import Actor
 from movies.models import Movie, MovieImage, Review
 
+
 class Command(BaseCommand):
     help = 'Idempotently seed seven real films, cast, galleries and clearly fictional sample reviews.'
+
     @transaction.atomic
     def handle(self, *args, **options):
         source = settings.BASE_DIR / 'movies' / 'seed_data.json'
@@ -22,6 +23,7 @@ class Command(BaseCommand):
         for path in paths:
             if not (settings.BASE_DIR / 'static/images' / path).is_file():
                 raise CommandError(f'Missing bundled image: {path}')
+
         def attach(field, relative):
             target = 'seed/' + relative
             if not field.storage.exists(target):
