@@ -17,12 +17,12 @@ if (castField) {
   toggle.className = 'cast-toggle';
   toggle.setAttribute('aria-controls', list.id);
   toggle.setAttribute('aria-expanded', 'false');
-  toggle.textContent = 'Show all cast';
+  toggle.textContent = 'Show full cast';
   list.after(toggle);
   toggle.addEventListener('click', () => {
     const expanded = list.classList.toggle('expanded');
     toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? 'Show fewer names' : 'Show all cast';
+    toggle.textContent = expanded ? 'Show less' : 'Show full cast';
   });
   const checkHeight = () => {
     toggle.hidden = !list.classList.contains('expanded') && list.scrollHeight <= list.clientHeight + 1;

@@ -9,8 +9,8 @@
       <p>Every film has a story beyond the screen.</p>
     </div>
     <div class="archive-summary">
-      <p class="archive-results"><span class="archive-count">{{ movies|length|stringformat:"02d" }}</span><span class="archive-count-label">FILMS IN VIEW</span></p>
-      <a class="button secondary" href="{% url 'movies:add' %}">Add Movie</a>
+      <p class="archive-results"><span class="archive-count">{{ movies|length|stringformat:"02d" }}</span><span class="archive-count-label">FILM{{ movies|length|pluralize:"S" }} IN VIEW</span></p>
+      <a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>
     </div>
   </div>
 </section>
@@ -32,8 +32,14 @@
       <label for="age_rating">03 / AGE RATING</label>
       <select name="age_rating" id="age_rating"><option value="">All age ratings</option>{% for value,label in age_ratings %}<option value="{{ value }}" {% if age_rating == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
     </div>
-    <button class="button" type="submit">Show results <span aria-hidden="true">↗</span></button>
+    <button class="button" type="submit">Find movies <span aria-hidden="true">↗</span></button>
     <span class="filter-summary" aria-label="Applied filters" hidden></span>
     <a class="archive-reset" href="{% url 'movies:list' %}">Reset filters</a>
   </form>
-<div class="movie-grid">{% for movie in movies %}{% include 'shared/movie_card.html' %}{% empty %}<div class="empty"><h2>No movies match your filters.</h2><p>Try a different title or clear the filters to explore the full collection.</p><a class="button secondary" href="{% url 'movies:list' %}">Reset filters</a></div>{% endfor %}</div></section>{% endblock %}
+<div class="movie-grid">{% for movie in movies %}{% include 'shared/movie_card.html' %}{% empty %}<div class="empty">{% if q or category or age_rating %}
+  <h2>{% if q and category or q and age_rating %}No movies match your search and filters.{% elif q %}No movies found for “{{ q }}”.{% else %}No movies match your filters.{% endif %}</h2>
+  <p>{% if q %}Try a different title{% if category or age_rating %} or clear the filters{% endif %}.{% else %}Try another filter or reset the filters to see all movies.{% endif %}</p>
+  <a class="button secondary" href="{% url 'movies:list' %}">{% if q and not category and not age_rating %}Reset search{% else %}Reset filters{% endif %}</a>
+{% else %}
+  <h2>No movies in the collection yet.</h2><a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>
+{% endif %}</div>{% endfor %}</div></section>{% endblock %}

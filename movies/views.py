@@ -69,7 +69,7 @@ def movie_edit(request, pk):
         if request.POST.get('action') == 'gallery_add':
             gallery_form = GalleryForm(request.POST, request.FILES)
             if movie.images.count() >= 4:
-                gallery_form.add_error(None, 'The gallery holds four images. Remove one before adding another.')
+                gallery_form.add_error(None, 'Gallery full. Remove an image to add another.')
             elif gallery_form.is_valid():
                 image = gallery_form.save(commit=False)
                 image.movie = movie

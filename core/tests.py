@@ -75,7 +75,7 @@ class AcceptanceTests(TestCase):
         self.assertContains(response,'value="Horror" selected')
         self.assertContains(response,'value="16+" selected')
         self.assertContains(response,f'href="{reverse("movies:list")}">Reset')
-        self.assertContains(self.client.get(reverse('movies:list'),{'q':'missing'}),'No movies match your filters.')
+        self.assertContains(self.client.get(reverse('movies:list'),{'q':'missing'}),'No movies found for “missing”.')
         response=self.client.get(reverse('actors:list'),{'q':'sHaReD'})
         self.assertEqual(list(response.context['actors']),[self.actor])
         self.assertContains(self.client.get(reverse('actors:list'),{'q':'missing'}),'No actors match your search.')

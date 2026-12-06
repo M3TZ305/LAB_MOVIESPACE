@@ -3,7 +3,7 @@ from django import forms
 
 def validate_image(value):
     if value.size > 10 * 1024 * 1024:
-        raise forms.ValidationError('Please choose an image smaller than 10 MB.')
+        raise forms.ValidationError('This image is too large. Choose one that’s 10 MB or smaller.')
     return value
 
 
