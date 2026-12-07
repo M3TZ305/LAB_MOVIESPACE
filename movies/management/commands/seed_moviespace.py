@@ -8,7 +8,7 @@ from movies.models import Movie, MovieImage, Review
 
 
 class Command(BaseCommand):
-    help = 'Idempotently seed seven real films, cast, galleries and clearly fictional sample reviews.'
+    help = 'Idempotently seed the bundled films, cast, galleries and clearly fictional sample reviews.'
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -52,4 +52,4 @@ class Command(BaseCommand):
                     attach(image.image, relative)
             for score, text in row['reviews']:
                 Review.objects.get_or_create(movie=movie, text=text, defaults={'score': score})
-        self.stdout.write(self.style.SUCCESS('Seed ready: 7 film definitions, 16 cast members. Existing edits and unrelated records preserved.'))
+        self.stdout.write(self.style.SUCCESS(f"Seed ready: {len(data['movies'])} films, {len(data['actors'])} cast members."))

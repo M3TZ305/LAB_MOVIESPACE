@@ -5,7 +5,7 @@
       "title": "Interstellar",
       "release_year": 2014,
       "category": "Sci-Fi",
-      "age_rating": "PG-13",
+      "age_rating": "PG15",
       "cast": [
         "Matthew McConaughey",
         "Anne Hathaway",
@@ -34,7 +34,7 @@
       "title": "Inception",
       "release_year": 2010,
       "category": "Thriller",
-      "age_rating": "PG-13",
+      "age_rating": "PG12",
       "cast": [
         "Leonardo DiCaprio",
         "Cillian Murphy",
@@ -63,7 +63,7 @@
       "title": "The Dark Knight",
       "release_year": 2008,
       "category": "Action",
-      "age_rating": "PG-13",
+      "age_rating": "PG12",
       "cast": [
         "Christian Bale",
         "Heath Ledger",
@@ -94,7 +94,7 @@
       "title": "Oppenheimer",
       "release_year": 2023,
       "category": "Drama",
-      "age_rating": "R",
+      "age_rating": "R15",
       "cast": [
         "Cillian Murphy",
         "Emily Blunt",
@@ -123,7 +123,7 @@
       "title": "Dune: Part Two",
       "release_year": 2024,
       "category": "Sci-Fi",
-      "age_rating": "PG-13",
+      "age_rating": "R15",
       "cast": [
         "Timothée Chalamet",
         "Zendaya"
@@ -151,7 +151,7 @@
       "title": "The Grand Budapest Hotel",
       "release_year": 2014,
       "category": "Comedy",
-      "age_rating": "R",
+      "age_rating": "R18",
       "cast": [
         "Ralph Fiennes",
         "Saoirse Ronan"
@@ -179,7 +179,7 @@
       "title": "Harry Potter and the Philosopher's Stone",
       "release_year": 2001,
       "category": "Fantasy",
-      "age_rating": "PG",
+      "age_rating": "PG12",
       "cast": [
         "Daniel Radcliffe",
         "Emma Watson"
@@ -201,6 +201,66 @@
           "A warm, imaginative beginning with a castle full of details to discover on another visit."
         ]
       ]
+    },
+    {
+      "title": "Sattar",
+      "release_year": 2022,
+      "category": "Comedy",
+      "age_rating": "PG12",
+      "description": "An office worker in Riyadh chases his childhood dream of becoming a wrestler after a humiliating audition goes viral.",
+      "poster": "movies/star.webp",
+      "cast": [
+        "Ibrahim Alhajjaj",
+        "Abdulaziz Alshehri",
+        "Abdulaziz Al Mubadala",
+        "Shahd Algefari"
+      ],
+      "gallery": [
+        "galleries/star-1.webp",
+        "galleries/star-2.webp"
+      ],
+      "reviews": [],
+      "slug": "star"
+    },
+    {
+      "title": "Mandoob (Night Courier)",
+      "release_year": 2023,
+      "category": "Thriller",
+      "age_rating": "R15",
+      "description": "With his father ill and his job on the line, Fahad takes delivery work after dark and discovers a hidden side of Riyadh.",
+      "poster": "movies/mndwb-allyl.webp",
+      "cast": [
+        "Mohamad Aldokhei",
+        "Abdullah Ahmad",
+        "Sarah Taibah",
+        "Hajar Alshammari"
+      ],
+      "gallery": [
+        "galleries/mndwb-allyl-1.webp",
+        "galleries/mndwb-allyl-2.webp"
+      ],
+      "reviews": [],
+      "slug": "mndwb-allyl"
+    },
+    {
+      "title": "Hobal",
+      "release_year": 2024,
+      "category": "Drama",
+      "age_rating": "PG15",
+      "description": "In the Saudi desert in the early 1990s, a young girl falls ill, forcing her family to question their patriarch’s decision to live in isolation.",
+      "poster": "movies/hobal.webp",
+      "cast": [
+        "Ibrahim Alhasawi",
+        "Mila Al Zahrani",
+        "Mishal Almutairi",
+        "Hamdy Alfridi"
+      ],
+      "gallery": [
+        "galleries/hobal-1.webp",
+        "galleries/hobal-2.webp"
+      ],
+      "reviews": [],
+      "slug": "hobal"
     }
   ],
   "actors": [
@@ -299,6 +359,66 @@
       "bio": "English actor known for portraying Hermione Granger in the Harry Potter films. Her later films include The Perks of Being a Wallflower and Beauty and the Beast.",
       "avatar": "actors/emma-watson.webp",
       "source": "https://en.wikipedia.org/wiki/Emma_Watson"
+    },
+    {
+      "name": "Ibrahim Alhajjaj",
+      "bio": "Ibrahim Alhajjaj appears in Sattar (2022).",
+      "avatar": "actors/ibrahim-alhajjaj.webp"
+    },
+    {
+      "name": "Abdulaziz Alshehri",
+      "bio": "Abdulaziz Alshehri appears in Sattar (2022).",
+      "avatar": "actors/abdulaziz-alshehri.webp"
+    },
+    {
+      "name": "Abdulaziz Al Mubadala",
+      "bio": "Abdulaziz Al Mubadala appears in Sattar (2022).",
+      "avatar": "actors/abdulaziz-al-mubadala.webp"
+    },
+    {
+      "name": "Shahd Algefari",
+      "bio": "Shahd Algefari appears in Sattar (2022).",
+      "avatar": "actors/shahd-algefari.webp"
+    },
+    {
+      "name": "Mohamad Aldokhei",
+      "bio": "Mohamad Aldokhei appears in Mandoob (Night Courier) (2023).",
+      "avatar": "actors/mohamad-aldokhei.webp"
+    },
+    {
+      "name": "Abdullah Ahmad",
+      "bio": "Abdullah Ahmad appears in Mandoob (Night Courier) (2023).",
+      "avatar": "actors/abdullah-ahmad.webp"
+    },
+    {
+      "name": "Sarah Taibah",
+      "bio": "Sarah Taibah appears in Mandoob (Night Courier) (2023).",
+      "avatar": "actors/sarah-taibah.webp"
+    },
+    {
+      "name": "Hajar Alshammari",
+      "bio": "Hajar Alshammari appears in Mandoob (Night Courier) (2023).",
+      "avatar": "actors/hajar-alshammari.webp"
+    },
+    {
+      "name": "Ibrahim Alhasawi",
+      "bio": "Ibrahim Alhasawi appears in Hobal (2024).",
+      "avatar": "actors/ibrahim-alhasawi.webp"
+    },
+    {
+      "name": "Mila Al Zahrani",
+      "bio": "Mila Al Zahrani appears in Hobal (2024).",
+      "avatar": "actors/mila-al-zahrani.webp"
+    },
+    {
+      "name": "Mishal Almutairi",
+      "bio": "Mishal Almutairi appears in Hobal (2024).",
+      "avatar": "actors/mishal-almutairi.webp"
+    },
+    {
+      "name": "Hamdy Alfridi",
+      "bio": "Hamdy Alfridi appears in Hobal (2024).",
+      "avatar": "actors/hamdy-alfridi.webp"
     }
   ]
 }

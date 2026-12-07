@@ -312,3 +312,9 @@ Film posters, backdrops and production photographs remain copyrighted by their r
 - Source: https://www.telegraphindia.com/my-kolkata/try-this/watch/harry-potter-and-the-philosophers-stone-reel-on-instagram-shares-christmas-from-films-urging-rewatch/cid/2072663
 - Image: https://assets.telegraphindia.com/telegraph/2024/Dec/1734885185_watch.jpg
 - Copyrighted film publicity still. Private educational use only; no redistribution licence claimed.
+
+## Saudi catalogue
+
+The six original cinema classification marks come from the [General Authority of Media Regulation](https://gmedia.gov.sa/en/age-classification). Poster artwork and local classifications are documented by the Local Film Portal for [Sattar](https://localfilmgate.sa/en/films/star), [Mandoob](https://localfilmgate.sa/en/films/mndwb-allyl) and [Hobal](https://localfilmgate.sa/en/films/hobal). The image manifest identifies each cast portrait and gallery still by its source and original image URL.
+
+For the earlier catalogue, the Saudi release or provider matters. Interstellar uses [OSN+ Saudi Arabia’s streaming classification](https://osnplus.com/en-sa/movie/interstellar-19038). Dune: Part Two uses the VOX Saudi re-release, The Grand Budapest Hotel uses the VOX Saudi 18+ listing, and Oppenheimer uses Grand Cinemas Saudi Arabia’s under-15 restriction. Inception, The Dark Knight and Harry Potter use the Saudi entries in their certification listings.

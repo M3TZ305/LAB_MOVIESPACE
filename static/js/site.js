@@ -8,6 +8,12 @@ document.querySelectorAll('input[type="file"]').forEach(input => {
   });
 });
 
+// Keep confirmation beside the review or gallery when a redirect opens an anchor.
+const feedback = document.querySelector('.feedback');
+const destination = document.getElementById(window.location.hash.slice(1));
+if (feedback && destination?.matches('#gallery, .review-card')) {
+  destination.prepend(feedback);
+}
 document.querySelector('.error-summary')?.focus();
 
 const filterToggle = document.querySelector('.filter-toggle');
@@ -15,9 +21,12 @@ if (filterToggle) {
   const form = filterToggle.form;
   const options = Array.from(form.querySelectorAll('.filter-option'));
   const mobile = window.matchMedia('(max-width: 720px)');
-  const applied = options.map(option => option.querySelector('option[selected]'))
-                         .filter(choice => choice?.value)
-                         .map(choice => choice.label);
+  const categories = Array.from(form.querySelectorAll('input[name="category"]'));
+  const age = form.querySelector('#age_rating');
+  const caption = form.querySelector('#category-caption');
+  const applied = categories.filter(box => box.defaultChecked).map(box => box.parentElement.textContent.trim());
+  const appliedAge = age.querySelector('option[selected]');
+  if (appliedAge?.value) applied.push(appliedAge.label);
   const summary = form.querySelector('.filter-summary');
   const reset = form.querySelector('.archive-reset');
   const search = form.querySelector('input[type=search]');
@@ -30,7 +39,9 @@ if (filterToggle) {
     filterToggle.setAttribute('aria-expanded', String(expanded));
     summary.hidden = !mobile.matches || !applied.length || expanded;
     options.forEach(option => { option.hidden = mobile.matches && !expanded; });
-    const hasDraft = search.value || options.some(option => option.querySelector('select').value);
+    const selected = categories.filter(box => box.checked);
+    caption.textContent = selected.map(box => box.parentElement.textContent.trim()).join(', ') || 'All categories';
+    const hasDraft = search.value || selected.length || age.value;
     reset.hidden = mobile.matches && !hasApplied && !hasDraft;
   };
   filterToggle.addEventListener('click', () => { expanded = !expanded; render(); });

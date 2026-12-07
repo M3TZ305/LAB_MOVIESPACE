@@ -1,3 +1,5 @@
+from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -9,22 +11,25 @@ from .forms import MovieForm, ReviewForm, GalleryForm
 @require_safe
 def movie_list(request):
     q = request.GET.get('q', '').strip()
-    category = request.GET.get('category', '')
+    selected_categories = [value for value in request.GET.getlist('category') if value]
     age_rating = request.GET.get('age_rating', '')
     movies = Movie.objects.annotate(average_score=Avg('reviews__score')).order_by('-release_year', 'title', 'pk')
     if q:
         movies = movies.filter(title__icontains=q)
-    if category:
-        movies = movies.filter(category=category)
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)
     if age_rating:
         movies = movies.filter(age_rating=age_rating)
+    page = Paginator(movies, 6).get_page(request.GET.get('page'))
     return render(
         request,
         'movies/list.html',
         {
-            'movies': movies,
+            'movies': page.object_list,
+            'page': page,
             'q': q,
-            'category': category,
+            'selected_categories': selected_categories,
+            'category_labels': [label for value, label in Movie.CATEGORY_CHOICES if value in selected_categories],
             'age_rating': age_rating,
             'categories': Movie.CATEGORY_CHOICES,
             'age_ratings': Movie.AGE_CHOICES,
@@ -40,6 +45,7 @@ def movie_detail(request, pk):
         review = form.save(commit=False)
         review.movie = movie
         review.save()
+        messages.success(request, 'Your review was published.')
         return redirect(reverse('movies:detail', args=[pk]) + f'#review-{review.pk}')
     return render(request, 'movies/detail.html', {'movie': movie, 'form': form})
 
@@ -48,7 +54,9 @@ def movie_detail(request, pk):
 def movie_create(request):
     form = MovieForm(request.POST if request.method == "POST" else None, request.FILES or None)
     if request.method == 'POST' and form.is_valid():
-        return redirect(form.save())
+        movie = form.save()
+        messages.success(request, f"Added {movie}.")
+        return redirect(movie)
     return render(
         request,
         'movies/form.html',
@@ -74,11 +82,14 @@ def movie_edit(request, pk):
                 image = gallery_form.save(commit=False)
                 image.movie = movie
                 image.save()
+                messages.success(request, 'Gallery image added.')
                 return redirect(reverse('movies:edit', args=[pk]) + '#gallery')
         else:
             form = MovieForm(request.POST, request.FILES, instance=movie)
             if form.is_valid():
-                return redirect(form.save())
+                movie = form.save()
+                messages.success(request, f'Updated {movie}.')
+                return redirect(movie)
     return render(
         request,
         'movies/form.html',
@@ -95,6 +106,7 @@ def movie_edit(request, pk):
 def gallery_delete(request, pk, image_pk):
     image = get_object_or_404(MovieImage, pk=image_pk, movie_id=pk)
     image.delete()
+    messages.success(request, 'Gallery image removed.')
     return redirect(reverse('movies:edit', args=[pk]) + '#gallery')
 
 
@@ -103,5 +115,6 @@ def movie_delete(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
     if request.method == 'POST':
         movie.delete()
+        messages.success(request, f"Deleted {movie}.")
         return redirect('movies:list')
     return render(request, 'shared/confirm_delete.html', {'object': movie, 'kind': 'movie'})

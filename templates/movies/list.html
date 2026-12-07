@@ -9,7 +9,7 @@
       <p>Every film has a story beyond the screen.</p>
     </div>
     <div class="archive-summary">
-      <p class="archive-results"><span class="archive-count">{{ movies|length|stringformat:"02d" }}</span><span class="archive-count-label">FILM{{ movies|length|pluralize:"S" }} IN VIEW</span></p>
+      <p class="archive-results"><span class="archive-count">{{ page.paginator.count|stringformat:"02d" }}</span><span class="archive-count-label">FILM{{ page.paginator.count|pluralize:"S" }} IN VIEW</span></p>
       <a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>
     </div>
   </div>
@@ -25,21 +25,30 @@
     </div>
     <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="category-filter rating-filter" hidden>Filters</button>
     <div id="category-filter" class="filter-option">
-      <label for="category">02 / CATEGORY</label>
-      <select name="category" id="category"><option value="">All categories</option>{% for value,label in categories %}<option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <span class="category-label" id="category-label">02 / CATEGORY</span>
+      <details class="category-picker">
+        <summary aria-labelledby="category-label category-caption"><span id="category-caption">{{ category_labels|join:", "|default:"All categories" }}</span></summary>
+        <fieldset><legend>Match any category</legend>
+          {% for value,label in categories %}
+          <label><input type="checkbox" name="category" value="{{ value }}" {% if value in selected_categories %}checked{% endif %}> {{ label }}</label>
+          {% endfor %}
+        </fieldset>
+      </details>
     </div>
     <div id="rating-filter" class="filter-option">
-      <label for="age_rating">03 / AGE RATING</label>
+      <label for="age_rating">03 / SAUDI AGE RATING</label>
       <select name="age_rating" id="age_rating"><option value="">All age ratings</option>{% for value,label in age_ratings %}<option value="{{ value }}" {% if age_rating == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
     </div>
     <button class="button" type="submit">Find movies <span aria-hidden="true">↗</span></button>
     <span class="filter-summary" aria-label="Applied filters" hidden></span>
     <a class="archive-reset" href="{% url 'movies:list' %}">Reset filters</a>
   </form>
-<div class="movie-grid">{% for movie in movies %}{% include 'shared/movie_card.html' %}{% empty %}<div class="empty">{% if q or category or age_rating %}
-  <h2>{% if q and category or q and age_rating %}No movies match your search and filters.{% elif q %}No movies found for “{{ q }}”.{% else %}No movies match your filters.{% endif %}</h2>
-  <p>{% if q %}Try a different title{% if category or age_rating %} or clear the filters{% endif %}.{% else %}Try another filter or reset the filters to see all movies.{% endif %}</p>
-  <a class="button secondary" href="{% url 'movies:list' %}">{% if q and not category and not age_rating %}Reset search{% else %}Reset filters{% endif %}</a>
+<div class="movie-grid">{% for movie in movies %}{% include 'shared/movie_card.html' %}{% empty %}<div class="empty">{% if q or selected_categories or age_rating %}
+  <h2>{% if q and selected_categories or q and age_rating %}No movies match your search and filters.{% elif q %}No movies found for “{{ q }}”.{% else %}No movies match your filters.{% endif %}</h2>
+  <p>{% if q %}Try a different title{% if selected_categories or age_rating %} or clear the filters{% endif %}.{% else %}Try another filter or reset the filters to see all movies.{% endif %}</p>
+  <a class="button secondary" href="{% url 'movies:list' %}">{% if q and not selected_categories and not age_rating %}Reset search{% else %}Reset filters{% endif %}</a>
 {% else %}
   <h2>No movies in the collection yet.</h2><a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>
-{% endif %}</div>{% endfor %}</div></section>{% endblock %}
+{% endif %}</div>{% endfor %}</div>
+{% include 'shared/pagination.html' %}
+</section>{% endblock %}

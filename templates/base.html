@@ -1,7 +1,9 @@
 {% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><link rel="icon" type="image/svg+xml" href="{% static 'images/moviespace-mark.svg' %}?v=3"><title>{% block title %}MovieSpace — Beyond the screen{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}?v=footer15"><script src="{% static 'js/site.js' %}?v=archive11" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><link rel="icon" type="image/svg+xml" href="{% static 'images/moviespace-mark.svg' %}?v=3"><title>{% block title %}MovieSpace — Beyond the screen{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}?v=sa-ratings"><script src="{% static 'js/site.js' %}?v=lab16" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="{% url 'core:home' %}"><img class="brand-icon" src="{% static 'images/moviespace-mark.svg' %}?v=3" alt="" width="37" height="37">MovieSpace</a><nav aria-label="Main navigation"><a {% if request.resolver_match.namespace == 'core' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Home</a><a {% if request.resolver_match.namespace == 'movies' %}aria-current="page"{% endif %} href="{% url 'movies:list' %}">Movies</a><a {% if request.resolver_match.namespace == 'actors' %}aria-current="page"{% endif %} href="{% url 'actors:list' %}">Actors</a></nav></header>
-<main id="main">{% block content %}{% endblock %}</main>
+<main id="main">
+{% if messages %}<div class="feedback" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}</main>
 <footer class="site-footer">
   <a class="brand" href="{% url 'core:home' %}" aria-label="MovieSpace home"><img class="brand-icon" src="{% static 'images/moviespace-mark.svg' %}?v=3" alt="" width="37" height="37">MovieSpace</a>
   <nav class="footer-nav" aria-label="Footer navigation">

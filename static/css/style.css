@@ -369,3 +369,22 @@ main { flex: 1 0 auto; width: 100%; min-height: 0; }
     }
     .movie-archive-heading + .archive-listing .archive-filters label { margin-bottom: 4px; }
 }
+
+.category-label { display: block; margin-bottom: 8px; font-size: .75rem; font-weight: 700; letter-spacing: .07em; }
+.category-picker { position: relative; overflow-wrap: anywhere; }
+#gallery > .feedback, .review-card > .feedback { width: 100%; }
+.category-picker summary { padding: 12px 0; min-height: 49px; border-bottom: 1px solid #a9a69d; cursor: pointer; }
+.category-picker fieldset { position: absolute; top: 100%; left: 0; z-index: 5; min-width: min(14rem, 100%); width: max-content; max-width: 100%; margin: 0; padding: 8px 12px; border: 1px solid var(--line); background: var(--paper); }
+.category-picker legend { background: var(--paper); padding-inline: 4px; font-size: .8rem; }
+.archive-filters .category-picker label { display: flex; align-items: center; gap: 8px; min-height: 32px; margin: 0; font-size: .9rem; font-weight: 500; letter-spacing: normal; cursor: pointer; }
+.archive-filters .category-picker input { width: 1rem; height: 1rem; min-height: 0; flex: none; accent-color: var(--archive-wine); }
+.category-picker summary:focus-visible { outline: 2px solid var(--archive-wine); }
+.archive-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; margin-top: 28px; }
+.archive-pagination a { text-decoration: underline; text-underline-offset: 3px; }
+.feedback { width: 91.6%; max-width: 1557px; margin: 12px auto; padding: 10px 14px; border-left: 3px solid #783c38; background: var(--paper); }
+@media (max-width: 720px) {
+    .category-picker fieldset { position: static; width: 100%; }
+}
+
+.movie-card .card-meta { align-items: center; }
+.saudi-rating { display: block; width: 2.75rem; height: 2.75rem; object-fit: contain; flex: none; }

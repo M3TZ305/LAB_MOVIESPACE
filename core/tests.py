@@ -1,3 +1,5 @@
+from urllib.parse import parse_qs, urlsplit
+from bs4 import BeautifulSoup
 from io import BytesIO
 from pathlib import Path
 import tempfile
@@ -36,7 +38,7 @@ class AcceptanceTests(TestCase):
 
     def setUp(self):
         self.actor=Actor.objects.create(name='Shared Actor',bio='A real biography.',avatar=upload())
-        self.movie=Movie.objects.create(title='Night Story',description='A story.',release_year=2024,category='Horror',age_rating='16+',featured_image=upload())
+        self.movie=Movie.objects.create(title='Night Story',description='A story.',release_year=2024,category='Horror',age_rating='R15',featured_image=upload())
         self.other=Movie.objects.create(title='Another Night',description='Another story.',release_year=2014,category='Drama',age_rating='PG',featured_image=upload())
         self.movie.cast.add(self.actor)
         self.other.cast.add(self.actor)
@@ -67,18 +69,76 @@ class AcceptanceTests(TestCase):
                 self.assertFalse(hasattr(resolve(url).func,'view_class'))
 
     def test_search_filters_individually_together_and_reset(self):
-        for params,count in [({'q':'nIGht'},2),({'category':'Horror'},1),({'age_rating':'PG'},1),({'q':'nIGht','category':'Horror','age_rating':'16+'},1),({},2)]:
+        for params,count in [({'q':'nIGht'},2),({'category':'Horror'},1),({'age_rating':'PG'},1),({'q':'nIGht','category':'Horror','age_rating':'R15'},1),({},2)]:
             response=self.client.get(reverse('movies:list'),params)
             self.assertEqual(len(response.context['movies']),count)
-        response=self.client.get(reverse('movies:list'),{'q':'nIGht','category':'Horror','age_rating':'16+'})
+        response=self.client.get(reverse('movies:list'),{'q':'nIGht','category':'Horror','age_rating':'R15'})
         self.assertContains(response,'value="nIGht"')
-        self.assertContains(response,'value="Horror" selected')
-        self.assertContains(response,'value="16+" selected')
+        self.assertContains(response,'value="Horror" checked')
+        self.assertContains(response,'value="R15" selected')
         self.assertContains(response,f'href="{reverse("movies:list")}">Reset')
         self.assertContains(self.client.get(reverse('movies:list'),{'q':'missing'}),'No movies found for “missing”.')
         response=self.client.get(reverse('actors:list'),{'q':'sHaReD'})
         self.assertEqual(list(response.context['actors']),[self.actor])
         self.assertContains(self.client.get(reverse('actors:list'),{'q':'missing'}),'No actors match your search.')
+
+    def test_filtered_pagination_keeps_all_categories_and_search(self):
+        for i in range(8):
+            Movie.objects.create(title=f'Night {i}', release_year=2024, category='Action' if i % 2 else 'Horror',
+                                 age_rating='PG', featured_image='poster.png')
+            Actor.objects.create(name=f'Guest {i}', bio='Bio', avatar='portrait.png')
+        cases = [
+            ('movies', {'q': 'night', 'category': ['Horror', 'Action'], 'age_rating': 'PG'}, '.movie-card'),
+            ('actors', {'q': 'guest'}, '.actor-card'),
+        ]
+        for name, filters, selector in cases:
+            with self.subTest(name=name):
+                url = reverse(f'{name}:list')
+                first = self.client.get(url, filters)
+                html = BeautifulSoup(first.content, 'html.parser')
+                self.assertEqual(len(html.select(selector)), 6)
+                self.assertEqual(html.select_one('.archive-count').text, '08')
+                next_url = html.select_one('a[rel=next]')['href']
+                expected = {k: v if isinstance(v, list) else [v] for k, v in filters.items()}
+                self.assertEqual(parse_qs(urlsplit(next_url).query), {**expected, 'page': ['2']})
+                second = self.client.get(url + next_url)
+                self.assertEqual(len(second.context[name]), 2)
+                self.assertFalse(set(first.context[name]) & set(second.context[name]))
+                self.assertContains(second, 'rel="prev"')
+                self.assertNotContains(second, 'rel="next"')
+                if name == 'movies':
+                    self.assertEqual({m.category for m in first.context[name]}, {'Horror', 'Action'})
+
+    def test_average_on_details_and_all_movie_cards(self):
+        Review.objects.create(movie=self.movie, text='First', score=3)
+        Review.objects.create(movie=self.movie, text='Second', score=4)
+        self.assertContains(self.client.get(self.movie.get_absolute_url()), 'Average rating ★ 3.5/5')
+        for url in [reverse('movies:list'), reverse('core:home'), self.actor.get_absolute_url()]:
+            html = BeautifulSoup(self.client.get(url).content, 'html.parser')
+            ratings = {card.h3.get_text(strip=True): card.select_one('.rating-pill').text
+                       for card in html.select('.movie-card')}
+            self.assertEqual(ratings[self.movie.title], '★ 3.5/5')
+            self.assertEqual(ratings[self.other.title], 'Not yet rated')
+
+    def test_success_messages_follow_each_write_once(self):
+        def submit(url, data, expected):
+            response = self.client.post(url, data, follow=True)
+            html = BeautifulSoup(response.content, 'html.parser')
+            self.assertEqual(html.select_one('[role=status]').get_text(strip=True), expected)
+            self.assertNotContains(self.client.get(response.redirect_chain[-1][0]), 'class="feedback"')
+
+        submit(reverse('movies:add'), self.movie_payload(featured_image=upload()), 'Added New Film.')
+        movie = Movie.objects.get(title='New Film')
+        edit = reverse('movies:edit', args=[movie.pk])
+        submit(edit, self.movie_payload(title='Edited'), 'Updated Edited.')
+        submit(movie.get_absolute_url(), {'text': 'Review', 'score': '5'}, 'Your review was published.')
+        submit(edit, {'action': 'gallery_add', 'image': upload()}, 'Gallery image added.')
+        submit(reverse('movies:gallery_delete', args=[movie.pk, movie.images.get().pk]), {}, 'Gallery image removed.')
+        submit(reverse('movies:delete', args=[movie.pk]), {}, 'Deleted Edited.')
+        submit(reverse('actors:add'), {'name': 'Guest', 'bio': 'Bio', 'avatar': upload()}, 'Added Guest.')
+        actor = Actor.objects.get(name='Guest')
+        submit(reverse('actors:edit', args=[actor.pk]), {'name': 'New Guest', 'bio': 'Bio'}, 'Updated New Guest.')
+        submit(reverse('actors:delete', args=[actor.pk]), {}, 'Deleted New Guest.')
 
     def test_cast_navigation_and_home_rankings(self):
         self.assertContains(self.client.get(self.movie.get_absolute_url()),self.actor.get_absolute_url())
@@ -199,12 +259,17 @@ class AcceptanceTests(TestCase):
 
 
 class SeedTests(TestCase):
-    def test_seed_exactly_seven_idempotent_local_images_and_no_overwrite(self):
+    def test_seed_catalogue_idempotent_local_images_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as directory,override_settings(MEDIA_ROOT=directory):
             call_command('seed_moviespace',verbosity=0)
             counts=(Movie.objects.count(),Actor.objects.count(),Review.objects.count(),MovieImage.objects.count())
-            self.assertEqual(counts,(7,16,14,14))
-            self.assertEqual(Movie.objects.order_by('pk').last().title,"Harry Potter and the Philosopher's Stone")
+            self.assertEqual(counts,(10,28,14,20))
+            for title, rating in [('Sattar', 'PG12'), ('Hobal', 'PG15'), ('Mandoob (Night Courier)', 'R15')]:
+                movie = Movie.objects.get(title=title)
+                self.assertEqual(movie.age_rating, rating)
+                self.assertEqual(movie.cast.count(), 4)
+                self.assertEqual(movie.images.count(), 2)
+                self.assertContains(self.client.get(movie.get_absolute_url()), f'images/ratings/{rating}.svg')
             film=Movie.objects.first()
             film.description='User edited description'
             film.save()

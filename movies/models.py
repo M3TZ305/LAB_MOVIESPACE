@@ -5,12 +5,12 @@ from django.urls import reverse
 
 class Movie(models.Model):
     CATEGORY_CHOICES = [('Action', 'Action'), ('Adventure', 'Adventure'), ('Comedy', 'Comedy'), ('Drama', 'Drama'), ('Fantasy', 'Fantasy'), ('Horror', 'Horror'), ('Sci-Fi', 'Science fiction'), ('Thriller', 'Thriller')]
-    AGE_CHOICES = [('G', 'G'), ('PG', 'PG'), ('PG-13', 'PG-13'), ('16+', '16+'), ('R', 'R'), ('18+', '18+')]
+    AGE_CHOICES = [(code, code) for code in ('G', 'PG', 'PG12', 'PG15', 'R15', 'R18')]
     title = models.CharField(max_length=220)
     description = models.TextField()
     release_year = models.PositiveSmallIntegerField(validators=[MinValueValidator(1888), MaxValueValidator(2100)])
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
-    age_rating = models.CharField(max_length=10, choices=AGE_CHOICES)
+    age_rating = models.CharField(max_length=10, choices=AGE_CHOICES, blank=True)
     cast = models.ManyToManyField('actors.Actor', related_name='movies', blank=True)
     featured_image = models.ImageField(upload_to='movies/')
 

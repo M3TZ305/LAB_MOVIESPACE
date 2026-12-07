@@ -9,7 +9,7 @@
       <p>Explore each actor’s filmography.</p>
     </div>
     <div class="archive-summary">
-      <p class="archive-results"><span class="archive-count">{{ actors|length|stringformat:"02d" }}</span><span class="archive-count-label">ACTOR{{ actors|length|pluralize:"S" }} IN VIEW</span></p>
+      <p class="archive-results"><span class="archive-count">{{ page.paginator.count|stringformat:"02d" }}</span><span class="archive-count-label">ACTOR{{ page.paginator.count|pluralize:"S" }} IN VIEW</span></p>
       <a class="button secondary" href="{% url 'actors:add' %}">Add actor</a>
     </div>
   </div>
@@ -26,4 +26,6 @@
     <button class="button" type="submit">Find actors <span aria-hidden="true">↗</span></button>
     <a class="archive-reset" href="{% url 'actors:list' %}">Reset search</a>
   </form>
-<div class="actor-grid">{% for actor in actors %}{% include 'shared/actor_card.html' %}{% empty %}<div class="empty"><h2>No actors match your search.</h2><p>Try part of a name, or reset your search.</p><a class="button secondary" href="{% url 'actors:list' %}">Reset search</a></div>{% endfor %}</div></section>{% endblock %}
+<div class="actor-grid">{% for actor in actors %}{% include 'shared/actor_card.html' %}{% empty %}<div class="empty"><h2>No actors match your search.</h2><p>Try part of a name, or reset your search.</p><a class="button secondary" href="{% url 'actors:list' %}">Reset search</a></div>{% endfor %}</div>
+{% include 'shared/pagination.html' %}
+</section>{% endblock %}
