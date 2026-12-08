@@ -10,7 +10,7 @@
     </div>
     <div class="archive-summary">
       <p class="archive-results"><span class="archive-count">{{ page.paginator.count|stringformat:"02d" }}</span><span class="archive-count-label">ACTOR{{ page.paginator.count|pluralize:"S" }} IN VIEW</span></p>
-      <a class="button secondary" href="{% url 'actors:add' %}">Add actor</a>
+      {% if perms.actors.add_actor %}<a class="button secondary" href="{% url 'actors:add' %}">Add actor</a>{% endif %}
     </div>
   </div>
 </section>

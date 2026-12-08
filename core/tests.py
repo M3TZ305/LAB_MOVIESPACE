@@ -6,6 +6,7 @@ import tempfile
 from PIL import Image
 from django.apps import apps
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
@@ -36,6 +37,10 @@ class AcceptanceTests(TestCase):
         cls.override.disable()
         cls.media.cleanup()
 
+    @classmethod
+    def setUpTestData(cls):
+        cls.editor = get_user_model().objects.create_superuser('catalogue-editor')
+
     def setUp(self):
         self.actor=Actor.objects.create(name='Shared Actor',bio='A real biography.',avatar=upload())
         self.movie=Movie.objects.create(title='Night Story',description='A story.',release_year=2024,category='Horror',age_rating='R15',featured_image=upload())
@@ -58,6 +63,7 @@ class AcceptanceTests(TestCase):
         self.assertTrue(Review._meta.get_field('created_at').auto_now_add)
 
     def test_all_eleven_pages_share_navigation_footer_and_fbvs(self):
+        self.client.force_login(self.editor)
         urls=[reverse('core:home'),reverse('movies:list'),self.movie.get_absolute_url(),reverse('movies:add'),reverse('movies:edit',args=[self.movie.pk]),reverse('movies:delete',args=[self.movie.pk]),reverse('actors:list'),self.actor.get_absolute_url(),reverse('actors:add'),reverse('actors:edit',args=[self.actor.pk]),reverse('actors:delete',args=[self.actor.pk])]
         for url in urls:
             with self.subTest(url=url):
@@ -121,6 +127,7 @@ class AcceptanceTests(TestCase):
             self.assertEqual(ratings[self.other.title], 'Not yet rated')
 
     def test_success_messages_follow_each_write_once(self):
+        self.client.force_login(self.editor)
         def submit(url, data, expected):
             response = self.client.post(url, data, follow=True)
             html = BeautifulSoup(response.content, 'html.parser')
@@ -151,6 +158,7 @@ class AcceptanceTests(TestCase):
         self.assertEqual(response.context['movies'][0],self.movie)
 
     def test_review_publication_order_and_integer_validation(self):
+        self.client.force_login(self.editor)
         old=Review.objects.create(movie=self.movie,text='Old review',score=2)
         response=self.client.post(self.movie.get_absolute_url(),{'text':'Fresh perspective','score':5})
         self.assertRedirects(response,self.movie.get_absolute_url()+f'#review-{self.movie.reviews.first().pk}')
@@ -167,6 +175,7 @@ class AcceptanceTests(TestCase):
             Review.objects.create(movie=self.movie,text='Invalid database score',score=6)
 
     def test_create_edit_replace_movie_and_cast(self):
+        self.client.force_login(self.editor)
         response=self.client.post(reverse('movies:add'),self.movie_payload(featured_image=upload('new.png')))
         movie=Movie.objects.get(title='New Film')
         self.assertRedirects(response,movie.get_absolute_url())
@@ -187,6 +196,7 @@ class AcceptanceTests(TestCase):
         self.assertIn('featured_image',response.context['form'].errors)
 
     def test_create_edit_replace_actor(self):
+        self.client.force_login(self.editor)
         response=self.client.post(reverse('actors:add'),{'name':'New Actor','bio':'Biography','avatar':upload('actor.png')})
         actor=Actor.objects.get(name='New Actor')
         self.assertRedirects(response,actor.get_absolute_url())
@@ -202,6 +212,7 @@ class AcceptanceTests(TestCase):
         self.assertIn('avatar',response.context['form'].errors)
 
     def test_two_gallery_uploads_remove_one_and_ownership(self):
+        self.client.force_login(self.editor)
         edit=reverse('movies:edit',args=[self.movie.pk])
         for name in ['frame1.png','frame2.png']:
             self.assertEqual(self.client.post(edit,{'action':'gallery_add','image':upload(name)}).status_code,302)
@@ -226,6 +237,7 @@ class AcceptanceTests(TestCase):
         self.assertTrue(response.context['gallery_form'].errors)
 
     def test_confirm_cancel_delete_and_cascades(self):
+        self.client.force_login(self.editor)
         review=Review.objects.create(movie=self.movie,text='Review',score=4)
         image=MovieImage.objects.create(movie=self.movie,image=upload())
         url=reverse('movies:delete',args=[self.movie.pk])
@@ -245,7 +257,9 @@ class AcceptanceTests(TestCase):
         self.assertTrue(Movie.objects.filter(pk=self.other.pk).exists())
 
     def test_csrf_and_http_methods(self):
+        self.client.force_login(self.editor)
         client=Client(enforce_csrf_checks=True)
+        client.force_login(self.editor)
         for url in [reverse('movies:add'),reverse('actors:add'),self.movie.get_absolute_url(),reverse('movies:edit',args=[self.movie.pk]),reverse('actors:edit',args=[self.actor.pk]),reverse('movies:delete',args=[self.movie.pk]),reverse('actors:delete',args=[self.actor.pk])]:
             self.assertEqual(client.post(url,{}).status_code,403)
         response=client.get(self.movie.get_absolute_url())

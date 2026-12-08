@@ -1,5 +1,7 @@
 import json
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.contrib.auth.hashers import make_password
 from django.core.files import File
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -32,6 +34,16 @@ class Command(BaseCommand):
             if field.name != target:
                 field.name = target
                 field.instance.save() if field.instance.pk is None else field.instance.save(update_fields=[field.field.name])
+        reviewers = {}
+        for profile in data['reviewers']:
+            username = profile['username']
+            user, created = get_user_model().objects.get_or_create(
+                username=username, defaults={**profile, 'password': make_password(None)}
+            )
+            if not created and (user.email != profile['email'] or user.is_staff or user.is_superuser):
+                raise CommandError(f'Existing account conflicts with sample reviewer {username}.')
+            reviewers[username] = user
+
         cast = {}
         for row in data['actors']:
             actor, created = Actor.objects.get_or_create(name=row['name'], defaults={'bio': row['bio']})
@@ -52,6 +64,11 @@ class Command(BaseCommand):
                 if not movie.images.filter(image=target).exists():
                     image = MovieImage(movie=movie)
                     attach(image.image, relative)
-            for score, text in row['reviews']:
-                Review.objects.get_or_create(movie=movie, text=text, defaults={'score': score})
+            for score, text, username in row['reviews']:
+                author = reviewers[username]
+                matching = Review.objects.filter(movie=movie, text=text)
+                if matching.exists():
+                    matching.filter(score=score, author__isnull=True).update(author=author)
+                else:
+                    Review.objects.create(movie=movie, text=text, score=score, author=author)
         self.stdout.write(self.style.SUCCESS(f"Seed ready: {len(data['movies'])} films, {len(data['actors'])} cast members."))

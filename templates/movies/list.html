@@ -10,7 +10,7 @@
     </div>
     <div class="archive-summary">
       <p class="archive-results"><span class="archive-count">{{ page.paginator.count|stringformat:"02d" }}</span><span class="archive-count-label">FILM{{ page.paginator.count|pluralize:"S" }} IN VIEW</span></p>
-      <a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>
+      {% if user.is_superuser or user.is_staff and perms.movies.add_movie %}<a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>{% endif %}
     </div>
   </div>
 </section>
@@ -48,7 +48,7 @@
   <p>{% if q %}Try a different title{% if selected_categories or age_rating %} or clear the filters{% endif %}.{% else %}Try another filter or reset the filters to see all movies.{% endif %}</p>
   <a class="button secondary" href="{% url 'movies:list' %}">{% if q and not selected_categories and not age_rating %}Reset search{% else %}Reset filters{% endif %}</a>
 {% else %}
-  <h2>No movies in the collection yet.</h2><a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>
+  <h2>No movies in the collection yet.</h2>{% if user.is_superuser or user.is_staff and perms.movies.add_movie %}<a class="button secondary" href="{% url 'movies:add' %}">Add movie</a>{% endif %}
 {% endif %}</div>{% endfor %}</div>
 {% include 'shared/pagination.html' %}
 </section>{% endblock %}

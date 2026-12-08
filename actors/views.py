@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, permission_required
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Prefetch
 from movies.models import Movie
@@ -25,6 +26,8 @@ def actor_detail(request, pk):
     return render(request, 'actors/detail.html', {'actor': actor})
 
 
+@login_required
+@permission_required('actors.add_actor', raise_exception=True)
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def actor_create(request):
     form = ActorForm(request.POST if request.method == "POST" else None, request.FILES or None)
@@ -35,6 +38,8 @@ def actor_create(request):
     return render(request, 'actors/form.html', {'form': form, 'heading': 'Add an actor'})
 
 
+@login_required
+@permission_required('actors.change_actor', raise_exception=True)
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def actor_edit(request, pk):
     actor = get_object_or_404(Actor, pk=pk)
@@ -54,6 +59,8 @@ def actor_edit(request, pk):
     )
 
 
+@login_required
+@permission_required('actors.delete_actor', raise_exception=True)
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def actor_delete(request, pk):
     actor = get_object_or_404(Actor, pk=pk)

@@ -51,3 +51,24 @@ if (filterToggle) {
   window.addEventListener('pageshow', render);
   render();
 }
+
+const galleryViewer = document.querySelector('#gallery-viewer');
+if (galleryViewer) {
+  const enlarged = galleryViewer.querySelector('img');
+  document.querySelectorAll('.gallery-thumbnail').forEach(button => {
+    button.addEventListener('click', () => {
+      const thumbnail = button.querySelector('img');
+      enlarged.src = thumbnail.currentSrc || thumbnail.src;
+      enlarged.alt = thumbnail.alt;
+      galleryViewer.showModal();
+    });
+  });
+  galleryViewer.addEventListener('click', event => {
+    if (event.target !== galleryViewer) return;
+    const bounds = galleryViewer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+      galleryViewer.close();
+    }
+  });
+}
