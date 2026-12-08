@@ -26,6 +26,18 @@
         [
           5,
           "Ambitious science fiction with an unforgettable sense of scale and a deeply emotional centre."
+        ],
+        [
+          4,
+          "That ticking clock on the water planet made a few minutes feel enormous."
+        ],
+        [
+          1,
+          "The speeches about love kept pulling me out of the story."
+        ],
+        [
+          5,
+          "Watching Cooper catch up on years of video messages hit me harder than any space sequence."
         ]
       ]
     },
@@ -55,6 +67,18 @@
         [
           4,
           "A wonderfully constructed puzzle, with action that turns architecture into a playground."
+        ],
+        [
+          5,
+          "The spinning hallway still amazes me. I could follow the fight even as the room turned."
+        ],
+        [
+          4,
+          "I loved how the music helped me follow several dreams at once."
+        ],
+        [
+          3,
+          "The hotel sequence was a highlight, even when I lost track of the timing."
         ]
       ]
     },
@@ -86,6 +110,18 @@
         [
           5,
           "The tension rarely lets up, and Gotham feels like a city with something real at stake."
+        ],
+        [
+          4,
+          "The interrogation scene gets so much out of two faces and a bare room."
+        ],
+        [
+          1,
+          "The grim tone wore me down well before the final confrontation."
+        ],
+        [
+          5,
+          "The opening bank robbery tells you exactly who the Joker is before he even takes off his mask."
         ]
       ]
     },
@@ -115,6 +151,18 @@
         [
           4,
           "The shifts in time demand attention, but the performances give the historical scale a human weight."
+        ],
+        [
+          1,
+          "The hearing scenes left me cold, and there were too many names for me to follow."
+        ],
+        [
+          5,
+          "The silence at Trinity made waiting for the sound almost unbearable."
+        ],
+        [
+          2,
+          "I wanted more time in the lab and less time jumping between hearings."
         ]
       ]
     },
@@ -143,6 +191,18 @@
         [
           4,
           "Chani’s perspective gives the epic a powerful emotional anchor. A remarkable world to spend time in."
+        ],
+        [
+          4,
+          "The black-and-white arena gave Giedi Prime a look I instantly recognised."
+        ],
+        [
+          3,
+          "The desert scenes were striking, though the political turns felt rushed."
+        ],
+        [
+          5,
+          "Paul's first sandworm ride felt enormous because the film let me see how small he was."
         ]
       ]
     },
@@ -171,6 +231,18 @@
         [
           3,
           "Fiennes is terrific, and the film’s miniature world has a charm all its own."
+        ],
+        [
+          3,
+          "The colour changes helped me track the eras, though the pace was hectic."
+        ],
+        [
+          1,
+          "The precise framing kept me at a distance from the people in it."
+        ],
+        [
+          2,
+          "I enjoyed the hotel lobby more than the detours in the middle."
         ]
       ]
     },
@@ -199,6 +271,18 @@
         [
           4,
           "A warm, imaginative beginning with a castle full of details to discover on another visit."
+        ],
+        [
+          3,
+          "The first trip to Hogwarts was delightful, even when the plot slowed down."
+        ],
+        [
+          5,
+          "The chess match turns a familiar board game into a moment where Ron gets to be brave."
+        ],
+        [
+          2,
+          "I liked Diagon Alley, but the final obstacles felt hurried."
         ]
       ]
     },
@@ -219,7 +303,20 @@
         "galleries/star-1.webp",
         "galleries/star-2.webp"
       ],
-      "reviews": [],
+      "reviews": [
+        [
+          1,
+          "The wrestling jokes repeated themselves before I warmed to Saad."
+        ],
+        [
+          4,
+          "Saad trying to look fearless while clearly terrified made the training scenes work."
+        ],
+        [
+          3,
+          "The gym scenes were funny, though I wanted more time with the supporting cast."
+        ]
+      ],
       "slug": "star"
     },
     {
@@ -239,7 +336,20 @@
         "galleries/mndwb-allyl-1.webp",
         "galleries/mndwb-allyl-2.webp"
       ],
-      "reviews": [],
+      "reviews": [
+        [
+          3,
+          "I liked seeing Riyadh from a courier's seat, though some turns felt abrupt."
+        ],
+        [
+          4,
+          "The quiet stretches between deliveries made Fahad's decisions feel more desperate."
+        ],
+        [
+          1,
+          "I felt stuck in the car for too long before the story found its rhythm."
+        ]
+      ],
       "slug": "mndwb-allyl"
     },
     {
@@ -259,7 +369,20 @@
         "galleries/hobal-1.webp",
         "galleries/hobal-2.webp"
       ],
-      "reviews": [],
+      "reviews": [
+        [
+          5,
+          "The open desert looks boundless, yet every family decision makes it feel more confining."
+        ],
+        [
+          2,
+          "The desert setting was memorable, but the family arguments started to feel repetitive."
+        ],
+        [
+          3,
+          "The family's isolation came through clearly, even when the middle stretch dragged."
+        ]
+      ],
       "slug": "hobal"
     }
   ],
@@ -362,63 +485,75 @@
     },
     {
       "name": "Ibrahim Alhajjaj",
-      "bio": "Ibrahim Alhajjaj appears in Sattar (2022).",
-      "avatar": "actors/ibrahim-alhajjaj.webp"
+      "bio": "A Saudi stand-up comedian and actor, Alhajjaj built his comedy career in Dammam. He also writes for the screen and performs in film and television.",
+      "avatar": "actors/ibrahim-alhajjaj.webp",
+      "previous_bio": "Ibrahim Alhajjaj appears in Sattar (2022)."
     },
     {
       "name": "Abdulaziz Alshehri",
-      "bio": "Abdulaziz Alshehri appears in Sattar (2022).",
-      "avatar": "actors/abdulaziz-alshehri.webp"
+      "bio": "A Saudi comedian who found an audience through Telfaz11 sketches on YouTube. His screen work ranges from live-action comedy to the animated world of Masameer.",
+      "avatar": "actors/abdulaziz-alshehri.webp",
+      "previous_bio": "Abdulaziz Alshehri appears in Sattar (2022)."
     },
     {
       "name": "Abdulaziz Al Mubadala",
-      "bio": "Abdulaziz Al Mubadala appears in Sattar (2022).",
-      "avatar": "actors/abdulaziz-al-mubadala.webp"
+      "bio": "Born in Riyadh, Al Mubadala is a Saudi actor with a long career in television. Viewers know him from the sketch comedy Tash Ma Tash as well as family dramas.",
+      "avatar": "actors/abdulaziz-al-mubadala.webp",
+      "previous_bio": "Abdulaziz Al Mubadala appears in Sattar (2022)."
     },
     {
       "name": "Shahd Algefari",
-      "bio": "Shahd Algefari appears in Sattar (2022).",
-      "avatar": "actors/shahd-algefari.webp"
+      "bio": "A Saudi actor and digital creator who shares stories from her everyday life online. Her work also includes screen comedy.",
+      "avatar": "actors/shahd-algefari.webp",
+      "previous_bio": "Shahd Algefari appears in Sattar (2022)."
     },
     {
       "name": "Mohamad Aldokhei",
-      "bio": "Mohamad Aldokhei appears in Mandoob (Night Courier) (2023).",
-      "avatar": "actors/mohamad-aldokhei.webp"
+      "bio": "A Saudi actor and producer who became known for his comedy with Telfaz11. His work ranges from short sketches to dramatic lead roles.",
+      "avatar": "actors/mohamad-aldokhei.webp",
+      "previous_bio": "Mohamad Aldokhei appears in Mandoob (Night Courier) (2023)."
     },
     {
       "name": "Abdullah Ahmad",
-      "bio": "Abdullah Ahmad appears in Mandoob (Night Courier) (2023).",
-      "avatar": "actors/abdullah-ahmad.webp"
+      "bio": "A Saudi screen actor whose work spans crime drama and school comedy. His credits include Night Courier and the ensemble comedy Fakhr Al Suwaidi.",
+      "avatar": "actors/abdullah-ahmad.webp",
+      "previous_bio": "Abdullah Ahmad appears in Mandoob (Night Courier) (2023)."
     },
     {
       "name": "Sarah Taibah",
-      "bio": "Sarah Taibah appears in Mandoob (Night Courier) (2023).",
-      "avatar": "actors/sarah-taibah.webp"
+      "bio": "An actor, writer and visual artist from Jeddah. She draws as well as writes for the screen, and created the Saudi series Jameel Jeddan.",
+      "avatar": "actors/sarah-taibah.webp",
+      "previous_bio": "Sarah Taibah appears in Mandoob (Night Courier) (2023)."
     },
     {
       "name": "Hajar Alshammari",
-      "bio": "Hajar Alshammari appears in Mandoob (Night Courier) (2023).",
-      "avatar": "actors/hajar-alshammari.webp"
+      "bio": "A screen actor who works in Saudi film and television. Her credits span feature-length drama and episodic series.",
+      "avatar": "actors/hajar-alshammari.webp",
+      "previous_bio": "Hajar Alshammari appears in Mandoob (Night Courier) (2023)."
     },
     {
       "name": "Ibrahim Alhasawi",
-      "bio": "Ibrahim Alhasawi appears in Hobal (2024).",
-      "avatar": "actors/ibrahim-alhasawi.webp"
+      "bio": "A Saudi actor who began on stage with Al-Adalah Club in the early 1980s. He moved into television drama later that decade and has continued to work in cinema.",
+      "avatar": "actors/ibrahim-alhasawi.webp",
+      "previous_bio": "Ibrahim Alhasawi appears in Hobal (2024)."
     },
     {
       "name": "Mila Al Zahrani",
-      "bio": "Mila Al Zahrani appears in Hobal (2024).",
-      "avatar": "actors/mila-al-zahrani.webp"
+      "bio": "A Saudi actor working in television and film. In The Perfect Candidate, she played a doctor who decides to run for local office.",
+      "avatar": "actors/mila-al-zahrani.webp",
+      "previous_bio": "Mila Al Zahrani appears in Hobal (2024)."
     },
     {
       "name": "Mishal Almutairi",
-      "bio": "Mishal Almutairi appears in Hobal (2024).",
-      "avatar": "actors/mishal-almutairi.webp"
+      "bio": "A Saudi actor and producer who studied theatre arts at King Saud University. He works both in front of the camera and on the production side of Saudi filmmaking.",
+      "avatar": "actors/mishal-almutairi.webp",
+      "previous_bio": "Mishal Almutairi appears in Hobal (2024)."
     },
     {
       "name": "Hamdy Alfridi",
-      "bio": "Hamdy Alfridi appears in Hobal (2024).",
-      "avatar": "actors/hamdy-alfridi.webp"
+      "bio": "A Saudi actor working across television and cinema. His roles range from the family drama Al Mirath to stories set in the Saudi desert.",
+      "avatar": "actors/hamdy-alfridi.webp",
+      "previous_bio": "Hamdy Alfridi appears in Hobal (2024)."
     }
   ]
 }

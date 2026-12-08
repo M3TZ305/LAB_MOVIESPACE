@@ -263,7 +263,7 @@ class SeedTests(TestCase):
         with tempfile.TemporaryDirectory() as directory,override_settings(MEDIA_ROOT=directory):
             call_command('seed_moviespace',verbosity=0)
             counts=(Movie.objects.count(),Actor.objects.count(),Review.objects.count(),MovieImage.objects.count())
-            self.assertEqual(counts,(10,28,14,20))
+            self.assertEqual(counts,(10,28,44,20))
             for title, rating in [('Sattar', 'PG12'), ('Hobal', 'PG15'), ('Mandoob (Night Courier)', 'R15')]:
                 movie = Movie.objects.get(title=title)
                 self.assertEqual(movie.age_rating, rating)

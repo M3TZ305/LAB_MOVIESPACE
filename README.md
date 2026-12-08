@@ -16,7 +16,7 @@ py -m venv .venv
 
 Open [MovieSpace locally](http://127.0.0.1:8000/). For subsequent sessions, run just the final command.
 
-On a fresh database, `seed_moviespace` loads **10 movies, 28 actors, 20 gallery images and 14 sample reviews** using the bundled assets. Running it again can restore deleted sample entries. Local records live in `db.sqlite3` and uploads in `media/`.
+On a fresh database, `seed_moviespace` loads **10 movies, 28 actors, 20 gallery images and 44 sample reviews** using the bundled assets. Running it again can restore deleted sample entries. Local records live in `db.sqlite3` and uploads in `media/`.
 
 ## Project layout
 

@@ -35,6 +35,8 @@ class Command(BaseCommand):
         cast = {}
         for row in data['actors']:
             actor, created = Actor.objects.get_or_create(name=row['name'], defaults={'bio': row['bio']})
+            if row.get('previous_bio'):
+                Actor.objects.filter(pk=actor.pk, bio=row['previous_bio']).update(bio=row['bio'])
             if created or not actor.avatar:
                 attach(actor.avatar, row['avatar'])
             cast[row['name']] = actor
