@@ -64,7 +64,15 @@ class ProfileTests(TestCase):
         self.assertEqual(url, '/profile/old.user/')
         for page in ['/', movie.get_absolute_url()]:
             soup = BeautifulSoup(self.client.get(page).content, 'html.parser')
-            for link in [soup.select_one('.nav-user a'), soup.select_one('.review-author a')]:
+            menu = soup.select_one('.account-menu')
+            self.assertFalse(menu.has_attr('open'))
+            self.assertIn(user.get_full_name(), menu.summary['aria-label'])
+            self.assertEqual(menu.img['src'], '/media/defaults/avatar.svg')
+            self.assertEqual(menu.a['href'], url)
+            self.assertEqual(menu.a.text, 'My Profile')
+            self.assertEqual(menu.form['method'], 'post')
+            self.assertEqual(menu.button.text, 'Sign Out')
+            for link in soup.select('.review-author a'):
                 self.assertEqual(link['href'], url)
                 self.assertEqual(link.strong.text, user.get_full_name())
                 self.assertEqual(link.small.text, '@old.user')

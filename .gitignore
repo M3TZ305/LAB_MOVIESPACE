@@ -227,6 +227,7 @@ __marimo__/
 !/media/defaults/
 /media/defaults/*
 !/media/defaults/avatar.svg
+!/media/defaults/reviewers/
 staticfiles/
 db.sqlite3
 *.log

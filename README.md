@@ -14,23 +14,47 @@ py -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
+The dependency versions in `requirements.txt` are pinned from the project virtual environment using `pip freeze`.
+
 Open [MovieSpace locally](http://127.0.0.1:8000/). For subsequent sessions, run just the final command.
 
-On a fresh database, `seed_moviespace` loads **10 movies, 28 actors, 20 gallery images and 44 sample reviews linked to 10 fictional reviewers** using the bundled assets. Running it again can restore deleted sample entries. Local records live in `db.sqlite3` and uploads in `media/`.
+On a fresh database, `seed_moviespace` loads **10 movies, 28 actors, 20 gallery images and 44 sample reviews linked to 10 fictional reviewers** using the bundled assets. Running it again can restore deleted sample entries. Newly seeded reviewers have no usable password. Local records live in `db.sqlite3` and uploads in `media/`.
 
-## Accounts and permissions
+The film and actor indexes show six entries per page. The film index supports title search, multiple categories (matching any selected category) and Saudi age ratings. Film cards and detail pages show the average review score.
 
-Run the migrations before using registration or signing in. Choose **Create Account** to register a regular user, then sign in. Ratings use a 1–5 scale. Registration requires a first name, last name, email address and username. Sign in with your username and password. Registration also accepts an optional biography and avatar. Names use the built-in User fields and accept Unicode letters and combining marks, with spaces, hyphens or apostrophes between name parts. Public reviews link the author's avatar, full name and username to `/profile/<username>/`. When either name is missing, the username is used. Email stays private. Seeded reviewer accounts have no usable password. Their sample email addresses are unverified. Historical reviews without a known author display **Legacy review**.
+## Accounts and reviews
 
-Create an administrator from the activated virtual environment:
+Open the avatar menu in the navigation bar. Guests see **Sign In** and **Create Account**. Signed-in users see **My Profile** and **Sign Out**.
+
+Registration requires first name, last name, email, username and password. A biography and portrait are optional. Sign in with the username and password. Public profiles show the membership date, review history, review count and average score. Reviews link to the author's profile and display their name, username and avatar. Email stays private. A signed-in reviewer gives a film a score from 1 to 5. Django assigns the review to the current user and film on the server. Historical reviews with no known author display **Legacy review**.
+
+## Database transactions
+
+- **New registrations.** `RegistrationForm.save()` in `core/forms.py` uses `transaction.atomic()` to save the Django user and its one-to-one profile together. Both database records commit on success. If profile creation raises an exception, Django rolls back the user insert. The registration test exercises this failure through the registration page.
+- **Existing accounts.** Opening a public profile calls `get_or_create(user=member)`. The one-to-one constraint keeps a single profile per user. Existing credentials and review links stay valid. The navbar and review list can display a fallback avatar before a profile exists.
+- **Sample data.** The `seed_moviespace` command wraps its database writes in one transaction. A failure rolls back the database changes from that run. Uploaded files are managed separately by Django storage.
+
+## Django Admin and permissions
+
+Create the initial administrator from the project directory and sign in at [Django Admin](http://127.0.0.1:8000/admin/).
 
 ```powershell
-python manage.py createsuperuser
+.\.venv\Scripts\python.exe manage.py createsuperuser
 ```
 
-Sign in at `/admin/` to manage users and permissions. Superusers can manage all movies. For other administrators, enable staff status and grant the required Movie permission (add, change or delete). Editing posters and managing galleries on the public site require change permission on Movie. The Django admin also checks the corresponding Movie image permissions. Anyone can browse actor profiles. On the public site, creating, editing (including portraits), and deleting an actor each require the corresponding Actor permission. Superusers have all three. Grant permissions directly to a user or through a group. Staff status alone grants none of these actions.
+| Role | Access |
+| --- | --- |
+| Visitor | Browse films, cast, public profiles and reviews. |
+| Registered member | Publish reviews and ratings under their own account. |
+| Active staff | Sign in to Django Admin. Model permissions determine which records and actions appear. |
+| Review moderator | For a staff account dedicated to moderation, grant **view review** and **delete review** only. The admin lists reviews flagged as abusive for this account and allows individual deletion. An admin with change permission sets the flag. |
+| Superuser | Manage users, groups, permissions, profiles, movies, actors, reviews and gallery images. |
 
-New accounts and their one-to-one profiles are saved together. Older accounts get a profile on their first profile-page visit. The navbar and reviews can show the default MovieSpace avatar without creating a profile. Profiles list the membership date, review count, average score and complete history. Names are managed after registration through Django Admin.
+Grant permissions directly under **Users** or through **Groups**. On the public site, movie creation, editing and deletion require staff status and the matching Movie permission, or a superuser account. Changing a poster or gallery requires **change movie**. In Django Admin, gallery edits also require the corresponding Movie image permission. Public actor management checks the matching Actor permission for each action, including **change actor** for portraits.
+
+## Sessions
+
+Browser sessions expire on normal browser exit and after 30 minutes without a request. With browser storage and JavaScript available, closing the last MovieSpace tab also ends access on the next request after a ten-second navigation grace period. Browser crashes or session restore can suppress close events; the server-side timeout still applies. This policy includes Django Admin.
 
 ## Project layout
 
@@ -47,6 +71,6 @@ New accounts and their one-to-one profiles are saved together. Older accounts ge
 .\.venv\Scripts\python.exe manage.py test
 ```
 
-The tests use a separate database and temporary uploads. They cover navigation, search, filters, reviews, image management, editing, deletion and sample data.
+The tests use a separate database and temporary uploads. They cover registration rollback, legacy profiles, permissions, navigation, search, filters, reviews, image management, editing, deletion and sample data.
 
 See the [image credits](static/images/CREDITS.md) and [font licence](static/fonts/OFL.txt).

@@ -1,13 +1,22 @@
 {% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><link rel="icon" type="image/svg+xml" href="{% static 'images/moviespace-mark.svg' %}?v=3"><title>{% block title %}MovieSpace — Beyond the screen{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}?v=profile-avatar"><script src="{% static 'js/site.js' %}?v=gallery1" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f4ee"><link rel="icon" type="image/svg+xml" href="{% static 'images/moviespace-mark.svg' %}?v=3"><title>{% block title %}MovieSpace — Beyond the screen{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}?v=account-menu"><script src="{% static 'js/site.js' %}?v=account-menu" defer></script><script src="{% static 'js/site-session.js' %}" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="{% url 'core:home' %}"><img class="brand-icon" src="{% static 'images/moviespace-mark.svg' %}?v=3" alt="" width="37" height="37">MovieSpace</a><nav aria-label="Main navigation"><a {% if request.resolver_match.view_name == 'core:home' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Home</a><a {% if request.resolver_match.namespace == 'movies' %}aria-current="page"{% endif %} href="{% url 'movies:list' %}">Movies</a><a {% if request.resolver_match.namespace == 'actors' %}aria-current="page"{% endif %} href="{% url 'actors:list' %}">Actors</a>
-{% if user.is_authenticated %}
-  <span class="nav-user">{% include 'shared/member_link.html' with member=user only %}</span>
-  <form method="post" action="{% url 'core:logout' %}">{% csrf_token %}<button class="nav-signout" type="submit">Sign Out</button></form>
-{% else %}
-  <a href="{% url 'core:login' %}{% if request.resolver_match.namespace != 'core' %}?next={{ request.get_full_path|urlencode:'' }}{% endif %}">Sign In</a>
-  <a href="{% url 'core:register' %}{% if request.resolver_match.namespace != 'core' %}?next={{ request.get_full_path|urlencode:'' }}{% endif %}">Create Account</a>
-{% endif %}</nav></header>
+<details class="account-menu">
+  <summary aria-label="Account menu{% if user.is_authenticated %} for {{ user.get_full_name|default:user.username }}{% endif %}">
+    {% if user.is_authenticated %}{% include 'shared/member_avatar.html' with member=user only %}{% else %}
+      <img class="member-avatar" src="{% get_media_prefix %}defaults/avatar.svg" width="40" height="40" alt="">
+    {% endif %}
+  </summary>
+  <div class="account-options">
+    {% if user.is_authenticated %}
+      <a href="{% url 'core:profile' user.username %}">My Profile</a>
+      <form method="post" action="{% url 'core:logout' %}">{% csrf_token %}<button type="submit">Sign Out</button></form>
+    {% else %}
+      <a href="{% url 'core:login' %}{% if request.resolver_match.namespace != 'core' %}?next={{ request.get_full_path|urlencode:'' }}{% endif %}">Sign In</a>
+      <a href="{% url 'core:register' %}{% if request.resolver_match.namespace != 'core' %}?next={{ request.get_full_path|urlencode:'' }}{% endif %}">Create Account</a>
+    {% endif %}
+  </div>
+</details></nav></header>
 <main id="main">
 {% if messages %}<div class="feedback" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
 {% block content %}{% endblock %}</main>

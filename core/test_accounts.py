@@ -57,6 +57,25 @@ class AccountTests(TestCase):
         strict.force_login(self.viewer)
         self.assertEqual(strict.post(reverse('core:logout')).status_code, 403)
 
+    def test_site_and_admin_session_expiry(self):
+        from django.conf import settings
+        self.staff.set_password(self.password)
+        self.staff.save(update_fields=['password'])
+        for user, login_url in [(self.viewer, reverse('core:login')), (self.staff, reverse('admin:login'))]:
+            client = Client()
+            client.post(login_url, {'username': user.username, 'password': self.password, 'next': '/'})
+            session = client.session
+            self.assertEqual(session['_auth_user_id'], str(user.pk))
+            self.assertTrue(session.get_expire_at_browser_close())
+            self.assertEqual(session.get_expiry_age(), 1800)
+            self.assertFalse(client.cookies[settings.SESSION_COOKIE_NAME]['max-age'])
+            client.cookies['moviespace_closed'] = '1'
+            client.cookies['moviespace_navigating'] = '1'
+            self.assertContains(client.get('/'), 'Sign Out')
+            del client.cookies['moviespace_navigating']
+            self.assertNotContains(client.get('/'), 'Sign Out')
+            self.assertNotIn('_auth_user_id', client.session)
+
     def test_review_ownership_and_legacy_display(self):
         url = self.movie.get_absolute_url()
         Review.objects.create(movie=self.movie, text='Historical review', score=3)
