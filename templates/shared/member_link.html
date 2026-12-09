@@ -1,0 +1,4 @@
+<a class="member-link" href="{% url 'core:profile' member.username %}">
+  {% include 'shared/member_avatar.html' %}
+  <span><strong>{% include 'shared/member_name.html' %}</strong><small>@{{ member.username }}</small></span>
+</a>

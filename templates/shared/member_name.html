@@ -1,0 +1,1 @@
+{% if member.first_name and member.last_name %}{{ member.get_full_name }}{% else %}{{ member.get_username }}{% endif %}

@@ -76,12 +76,12 @@ class AccountTests(TestCase):
         self.client.logout()
         for path in (url, '/'):
             response = self.client.get(path)
-            self.assertContains(response, 'class="review-author">Noura Saleh</span>')
-            self.assertNotContains(response, '>'+self.viewer.username+'<')
+            self.assertContains(response, 'Noura Saleh')
+            self.assertContains(response, '@reader')
             self.assertNotContains(response, self.viewer.email)
         self.viewer.first_name = self.viewer.last_name = ''
         self.viewer.save(update_fields=['first_name', 'last_name'])
-        self.assertContains(self.client.get(url), 'class="review-author">MovieSpace member</span>')
+        self.assertContains(self.client.get(url), '<strong>reader</strong>', html=True)
         self.assertEqual(self.movie.reviews.count(), 2)
 
     def test_movie_permissions_on_direct_requests(self):

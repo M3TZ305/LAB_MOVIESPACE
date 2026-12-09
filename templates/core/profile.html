@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ member.username }} — MovieSpace{% endblock %}
+{% block content %}
+<section class="section public-profile">
+  <header class="profile-identity">
+    {% include 'shared/member_avatar.html' %}
+    <div class="profile-names">
+      <h1>{% include 'shared/member_name.html' %}</h1>
+      <p>@{{ member.username }}</p>
+    </div>
+  </header>
+  <h2>About</h2>
+  <p>{{ profile.about|default:"No biography yet."|linebreaksbr }}</p>
+  <p>Member since <time datetime="{{ member.date_joined|date:'Y-m-d' }}">{{ member.date_joined|date:'F Y' }}</time></p>
+  <h2>Review statistics</h2>
+  <p>{{ stats.total }} review{{ stats.total|pluralize }}{% if stats.total %} · Average score {{ stats.average|floatformat:1 }}/5{% endif %}</p>
+  <h2>Review history</h2>
+  <div class="review-grid">{% for review in reviews %}
+    <article class="review-card">
+      <a href="{{ review.movie.get_absolute_url }}#review-{{ review.pk }}">{{ review.movie.title }}</a>
+      <span class="score">★ {{ review.score }} / 5</span>
+      <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:'M j, Y' }}</time>
+      <blockquote>{{ review.text|linebreaksbr }}</blockquote>
+    </article>
+  {% empty %}<p>No reviews yet.</p>{% endfor %}</div>
+</section>
+{% endblock %}

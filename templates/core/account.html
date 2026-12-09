@@ -3,7 +3,7 @@
 {% block content %}
 <section class="account-page">
   <h1>{% if registering %}Create an <em>account.</em>{% else %}Sign <em>in.</em>{% endif %}</h1>
-  <form method="post" class="editor-form">
+  <form method="post" class="editor-form"{% if registering %} enctype="multipart/form-data"{% endif %}>
     {% csrf_token %}
     {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     {% include 'shared/fields.html' with error_summary="Please check the details below." %}

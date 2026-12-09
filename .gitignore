@@ -223,7 +223,10 @@ __marimo__/
 
 # MovieSpace local runtime
 .venv/
-media/
+/media/*
+!/media/defaults/
+/media/defaults/*
+!/media/defaults/avatar.svg
 staticfiles/
 db.sqlite3
 *.log

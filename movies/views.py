@@ -59,7 +59,7 @@ def movie_list(request):
 def movie_detail(request, pk):
     if request.method == 'POST' and not request.user.is_authenticated:
         return redirect_to_login(request.path)
-    movie = get_object_or_404(Movie.objects.annotate(average_score=Avg('reviews__score')).prefetch_related('cast', 'images', Prefetch('reviews', queryset=Review.objects.select_related('author'))), pk=pk)
+    movie = get_object_or_404(Movie.objects.annotate(average_score=Avg('reviews__score')).prefetch_related('cast', 'images', Prefetch('reviews', queryset=Review.objects.select_related('author__profile'))), pk=pk)
     form = ReviewForm(request.POST if request.method == "POST" else None)
     if request.method == 'POST' and form.is_valid():
         review = form.save(commit=False)

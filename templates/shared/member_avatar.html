@@ -1,0 +1,1 @@
+{% load static %}<img class="member-avatar" src="{% if member.profile.avatar %}{{ member.profile.avatar.url }}{% else %}{% get_media_prefix %}defaults/avatar.svg{% endif %}" width="40" height="40" alt="">

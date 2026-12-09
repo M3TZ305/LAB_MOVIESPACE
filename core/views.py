@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth import get_user_model
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.urls import reverse
@@ -7,11 +8,12 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_POST
 from django.db.models import Avg, Count
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_safe
 from movies.models import Movie, Review
 from actors.models import Actor
 from .forms import RegistrationForm
+from .models import Profile
 
 
 @require_safe
@@ -28,7 +30,7 @@ def home(request):
         {
             'movies': movies,
             'actors': actors,
-            'reviews': Review.objects.select_related('movie', 'author')[:3],
+            'reviews': Review.objects.select_related('movie', 'author__profile')[:3],
             'hero': hero,
             'secondary': secondary,
             'movie_count': Movie.objects.count(),
@@ -52,7 +54,7 @@ def register(request):
     target = _safe_next(request)
     if request.user.is_authenticated:
         return redirect(target or 'core:home')
-    form = RegistrationForm(request.POST if request.method == 'POST' else None)
+    form = RegistrationForm(request.POST if request.method == 'POST' else None, request.FILES or None)
     if request.method == 'POST' and form.is_valid():
         form.save()
         messages.success(request, 'Account created. Sign in to continue.')
@@ -79,3 +81,14 @@ def sign_out(request):
     logout(request)
     messages.success(request, 'You have signed out.')
     return redirect('core:home')
+
+
+@require_safe
+def public_profile(request, username):
+    member = get_object_or_404(get_user_model(), username=username)
+    profile, _ = Profile.objects.get_or_create(user=member)
+    reviews = member.movie_reviews.select_related('movie').order_by('-created_at', '-pk')
+    stats = reviews.aggregate(total=Count('pk'), average=Avg('score'))
+    return render(request, 'core/profile.html', {
+        'member': member, 'profile': profile, 'reviews': reviews, 'stats': stats,
+    })

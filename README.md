@@ -20,7 +20,7 @@ On a fresh database, `seed_moviespace` loads **10 movies, 28 actors, 20 gallery 
 
 ## Accounts and permissions
 
-Run the migrations before using registration or signing in. Choose **Create Account** to register a regular user, then sign in. Ratings use a 1–5 scale. Registration requires a first name, last name, email address and username. Sign in with your username and password. Public reviews show the author's first and last name. Older accounts without a name appear as **MovieSpace member**. Seeded reviewer accounts have no usable password. Their sample email addresses are unverified. Historical reviews without a known author display **Legacy review**.
+Run the migrations before using registration or signing in. Choose **Create Account** to register a regular user, then sign in. Ratings use a 1–5 scale. Registration requires a first name, last name, email address and username. Sign in with your username and password. Registration also accepts an optional biography and avatar. Names use the built-in User fields and accept Unicode letters and combining marks, with spaces, hyphens or apostrophes between name parts. Public reviews link the author's avatar, full name and username to `/profile/<username>/`. When either name is missing, the username is used. Email stays private. Seeded reviewer accounts have no usable password. Their sample email addresses are unverified. Historical reviews without a known author display **Legacy review**.
 
 Create an administrator from the activated virtual environment:
 
@@ -29,6 +29,8 @@ python manage.py createsuperuser
 ```
 
 Sign in at `/admin/` to manage users and permissions. Superusers can manage all movies. For other administrators, enable staff status and grant the required Movie permission (add, change or delete). Editing posters and managing galleries on the public site require change permission on Movie. The Django admin also checks the corresponding Movie image permissions. Anyone can browse actor profiles. On the public site, creating, editing (including portraits), and deleting an actor each require the corresponding Actor permission. Superusers have all three. Grant permissions directly to a user or through a group. Staff status alone grants none of these actions.
+
+New accounts and their one-to-one profiles are saved together. Older accounts get a profile on their first profile-page visit. The navbar and reviews can show the default MovieSpace avatar without creating a profile. Profiles list the membership date, review count, average score and complete history. Names are managed after registration through Django Admin.
 
 ## Project layout
 
