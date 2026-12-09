@@ -43,7 +43,7 @@
     <span class="filter-summary" aria-label="Applied filters" hidden></span>
     <a class="archive-reset" href="{% url 'movies:list' %}">Reset filters</a>
   </form>
-<div class="movie-grid">{% for movie in movies %}{% include 'shared/movie_card.html' %}{% empty %}<div class="empty">{% if q or selected_categories or age_rating %}
+<div class="movie-grid">{% for movie in movies %}{% include 'shared/movie_card.html' with eager_count=4 prioritize_first=True %}{% empty %}<div class="empty">{% if q or selected_categories or age_rating %}
   <h2>{% if q and selected_categories or q and age_rating %}No movies match your search and filters.{% elif q %}No movies found for “{{ q }}”.{% else %}No movies match your filters.{% endif %}</h2>
   <p>{% if q %}Try a different title{% if selected_categories or age_rating %} or clear the filters{% endif %}.{% else %}Try another filter or reset the filters to see all movies.{% endif %}</p>
   <a class="button secondary" href="{% url 'movies:list' %}">{% if q and not selected_categories and not age_rating %}Reset search{% else %}Reset filters{% endif %}</a>

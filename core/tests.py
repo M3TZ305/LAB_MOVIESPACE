@@ -283,7 +283,7 @@ class SeedTests(TestCase):
                 self.assertEqual(movie.age_rating, rating)
                 self.assertEqual(movie.cast.count(), 4)
                 self.assertEqual(movie.images.count(), 2)
-                self.assertContains(self.client.get(movie.get_absolute_url()), f'images/ratings/{rating}.svg')
+                self.assertContains(self.client.get(movie.get_absolute_url()), f'images/ratings/{rating}.webp')
             film=Movie.objects.first()
             film.description='User edited description'
             film.save()
