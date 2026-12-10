@@ -47,14 +47,15 @@ Create the initial administrator from the project directory and sign in at [Djan
 | Visitor | Browse films, cast, public profiles and reviews. |
 | Registered member | Publish reviews and ratings under their own account. |
 | Active staff | Sign in to Django Admin. Model permissions determine which records and actions appear. |
-| Review moderator | For a staff account dedicated to moderation, grant **view review** and **delete review** only. The admin lists reviews flagged as abusive for this account and allows individual deletion. An admin with change permission sets the flag. |
-| Superuser | Manage users, groups, permissions, profiles, movies, actors, reviews and gallery images. |
+| Editors group | View, add, change and delete movies and actors. Gallery images and reviews have separate permissions. |
+| Moderators group | Delete individual reviews from the site or admin, including unflagged reviews. The role cannot edit reviews. |
+| Superuser | Manage all records, users, groups and permissions. |
 
-Grant permissions directly under **Users** or through **Groups**. On the public site, movie creation, editing and deletion require staff status and the matching Movie permission, or a superuser account. Changing a poster or gallery requires **change movie**. In Django Admin, gallery edits also require the corresponding Movie image permission. Public actor management checks the matching Actor permission for each action, including **change actor** for portraits.
+Migration `movies.0005_catalogue_roles` configures both groups. Assign users under **Users → Groups**. Group permissions apply on the public site. Enable **Staff status** separately for accounts that need Django Admin. Django combines permissions from all assigned groups and individual grants. Signed-in members can still post their own reviews. Gallery uploads and removals require movie editing access and the matching image permission.
 
 ## Sessions
 
-Browser sessions expire on normal browser exit and after 30 minutes without a request. With browser storage and JavaScript available, closing the last MovieSpace tab also ends access on the next request after a ten-second navigation grace period. Browser crashes or session restore can suppress close events; the server-side timeout still applies. This policy includes Django Admin.
+The local development server keeps sessions in memory. Restarting `runserver` requires every account to sign in again, including administrators. Site and admin share the same login and logout within a running server. Browser sessions expire on normal browser exit and after 30 minutes without a request. With browser storage and JavaScript available, closing the last MovieSpace tab also ends access on the next request after a ten-second navigation grace period. Browser crashes or session restore can suppress close events; the server-side timeout still applies. This policy includes Django Admin.
 
 ## Project layout
 

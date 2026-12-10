@@ -10,6 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 from .models import Movie, MovieImage, Review
+from .permissions import can_delete_any_review, can_manage_movie
 from .forms import MovieForm, ReviewForm, GalleryForm
 
 
@@ -19,7 +20,7 @@ def movie_permission(action):
         @wraps(view)
         def checked(request, *args, **kwargs):
             user = request.user
-            if user.is_superuser or (user.is_staff and user.has_perm(f'movies.{action}_movie')):
+            if can_manage_movie(user, action):
                 return view(request, *args, **kwargs)
             raise PermissionDenied
         return checked
@@ -98,6 +99,8 @@ def movie_edit(request, pk):
     gallery_form = GalleryForm()
     if request.method == 'POST':
         if request.POST.get('action') == 'gallery_add':
+            if not request.user.has_perm('movies.add_movieimage'):
+                raise PermissionDenied
             gallery_form = GalleryForm(request.POST, request.FILES)
             if movie.images.count() >= 4:
                 gallery_form.add_error(None, 'Gallery full. Remove an image to add another.')
@@ -128,6 +131,8 @@ def movie_edit(request, pk):
 @movie_permission('change')
 @require_POST
 def gallery_delete(request, pk, image_pk):
+    if not request.user.has_perm('movies.delete_movieimage'):
+        raise PermissionDenied
     image = get_object_or_404(MovieImage, pk=image_pk, movie_id=pk)
     image.delete()
     messages.success(request, 'Gallery image removed.')
@@ -143,3 +148,18 @@ def movie_delete(request, pk):
         messages.success(request, f"Deleted {movie}.")
         return redirect('movies:list')
     return render(request, 'shared/confirm_delete.html', {'object': movie, 'kind': 'movie'})
+
+
+@login_required
+@require_http_methods(['GET', 'HEAD', 'POST'])
+def review_delete(request, pk, review_pk):
+    if not request.user.has_perm('movies.delete_review'):
+        raise PermissionDenied
+    review = get_object_or_404(Review.objects.select_related('movie'), movie_id=pk, pk=review_pk)
+    if not (can_delete_any_review(request.user) or review.is_abusive):
+        raise PermissionDenied
+    if request.method == 'POST':
+        review.delete()
+        messages.success(request, 'Review deleted.')
+        return redirect(reverse('movies:detail', args=[pk]) + '#reviews')
+    return render(request, 'movies/confirm_review_delete.html', {'review': review})

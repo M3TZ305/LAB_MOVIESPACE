@@ -20,7 +20,7 @@
       <a href="{{ review.movie.get_absolute_url }}#review-{{ review.pk }}">{{ review.movie.title }}</a>
       <span class="score">★ {{ review.score }} / 5</span>
       <time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:'M j, Y' }}</time>
-      <blockquote>{{ review.text|linebreaksbr }}</blockquote>
+      <blockquote>{{ review.text|linebreaksbr }}</blockquote>{% include 'shared/review_actions.html' %}
     </article>
   {% empty %}<p>No reviews yet.</p>{% endfor %}</div>
 </section>

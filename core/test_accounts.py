@@ -76,6 +76,32 @@ class AccountTests(TestCase):
             self.assertNotContains(client.get('/'), 'Sign Out')
             self.assertNotIn('_auth_user_id', client.session)
 
+    def test_local_session_restart_and_logout(self):
+        from django.contrib.auth import SESSION_KEY
+        from django.core.cache import caches
+
+        admin = get_user_model().objects.create_superuser('restart-admin', password=self.password)
+        with self.settings(SESSION_ENGINE='django.contrib.sessions.backends.cache',
+                           SESSION_COOKIE_NAME='moviespace_dev_session'):
+            for account, endpoint in [(self.viewer, 'core:login'), (admin, 'admin:login')]:
+                client = Client()
+                credentials = {'username': account.username, 'password': self.password}
+                client.post(reverse(endpoint), credentials)
+                for page in ['/', reverse('movies:list'), reverse('actors:list')]:
+                    response = client.get(page)
+                    self.assertContains(response, 'Sign Out')
+                    self.assertIn('no-store', response.headers['Cache-Control'])
+                caches['default'].clear()  # A restarted process has an empty local cache.
+                self.assertNotContains(client.get('/'), 'Sign Out')
+                self.assertNotIn(SESSION_KEY, client.session)
+                client.post(reverse(endpoint), credentials)
+                previous_cookie = client.cookies['moviespace_dev_session'].value
+                client.post(reverse('core:logout'))
+                client.cookies['moviespace_dev_session'] = previous_cookie
+                self.assertNotContains(client.get(reverse('movies:list')), 'Sign Out')
+                self.assertRedirects(client.get('/admin/'), '/admin/login/?next=/admin/')
+                self.assertNotIn(SESSION_KEY, client.session)
+
     def test_review_ownership_and_legacy_display(self):
         url = self.movie.get_absolute_url()
         Review.objects.create(movie=self.movie, text='Historical review', score=3)
@@ -123,6 +149,9 @@ class AccountTests(TestCase):
             self.assertNotContains(self.client.get(self.movie.get_absolute_url()), 'Manage gallery')
         self.staff.user_permissions.add(change)
         self.assertEqual(self.client.get(edit).status_code, 200)
+        self.assertNotContains(self.client.get(self.movie.get_absolute_url()), 'Manage gallery')
+        self.assertEqual(self.client.post(gallery).status_code, 403)
+        self.staff.user_permissions.add(Permission.objects.get(codename='delete_movieimage'))
         self.assertContains(self.client.get(self.movie.get_absolute_url()), 'Manage gallery')
         self.assertEqual(self.client.get(add).status_code, 403)
         self.assertEqual(self.client.post(delete).status_code, 403)

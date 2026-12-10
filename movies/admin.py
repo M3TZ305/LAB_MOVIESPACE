@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.core.exceptions import ValidationError
 
+from .permissions import can_delete_any_review
 from .forms import GalleryForm, MovieForm
 from .models import Movie, MovieImage, Review
 
@@ -13,6 +14,13 @@ class MovieAdmin(admin.ModelAdmin):
     list_filter = ('category', 'age_rating')
 
 
+    def get_deleted_objects(self, objs, request):
+        # Reviews and gallery images are owned by the movie and cascade on deletion.
+        deleted, counts, missing, protected = super().get_deleted_objects(objs, request)
+        missing = missing.difference({Review._meta.verbose_name, MovieImage._meta.verbose_name})
+        return deleted, counts, missing, protected
+
+
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
     readonly_fields = ('author',)
@@ -22,14 +30,17 @@ class ReviewAdmin(admin.ModelAdmin):
     autocomplete_fields = ('movie',)
 
 
+    def has_view_permission(self, request, obj=None):
+        return super().has_view_permission(request, obj) or can_delete_any_review(request.user)
+
     def get_queryset(self, request):
         reviews = super().get_queryset(request)
-        if request.user.has_perm('movies.delete_review') and not request.user.has_perm('movies.change_review'):
+        if request.user.has_perm('movies.delete_review') and not request.user.has_perm('movies.change_review') and not can_delete_any_review(request.user):
             return reviews.filter(is_abusive=True)
         return reviews
 
     def has_delete_permission(self, request, obj=None):
-        if obj is not None and not (request.user.is_superuser or obj.is_abusive):
+        if obj is not None and not (can_delete_any_review(request.user) or obj.is_abusive):
             return False
         return super().has_delete_permission(request, obj)
 

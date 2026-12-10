@@ -1,0 +1,3 @@
+{% if perms.movies.delete_review %}{% if delete_any_review or review.is_abusive %}
+<a class="danger-link" href="{% url 'movies:review_delete' review.movie_id review.pk %}">Delete review</a>
+{% endif %}{% endif %}

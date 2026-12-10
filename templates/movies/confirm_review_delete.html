@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Delete review — MovieSpace{% endblock %}
+{% block content %}
+<section class="confirmation">
+  <h1>Delete review</h1>
+  <p>{{ review.movie.title }}</p>
+  <blockquote>{{ review.text|linebreaksbr }}</blockquote>
+  <p>This review and its score will be permanently removed.</p>
+  <form method="post">{% csrf_token %}
+    <div class="actions"><button class="button danger">Delete review</button>
+      <a class="button secondary" href="{{ review.movie.get_absolute_url }}#review-{{ review.pk }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

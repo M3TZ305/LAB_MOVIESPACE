@@ -9,14 +9,9 @@
     document.cookie = name + '=' + value + '; Path=/; SameSite=Lax' + age +
       (location.protocol === 'https:' ? '; Secure' : '');
   };
-  const hasCookie = name => document.cookie.split('; ').some(part => part.startsWith(name + '='));
   const touch = () => localStorage.setItem(key, String(Date.now()));
 
-  function enter(event) {
-    if (event?.persisted && hasCookie('moviespace_closed') && !hasCookie('moviespace_navigating')) {
-      location.reload();
-      return;
-    }
+  function enter() {
     touch();
     cookie('moviespace_closed', '', '; Max-Age=0');
     cookie('moviespace_navigating', '', '; Max-Age=0');
@@ -24,8 +19,8 @@
     timer = setInterval(touch, 60000);
   }
 
+  addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   try { enter(); } catch { return; } // Server-side expiry still applies if storage is disabled.
-  addEventListener('pageshow', event => { if (event.persisted) enter(event); });
   addEventListener('pagehide', () => {
     clearInterval(timer);
     localStorage.removeItem(key);
